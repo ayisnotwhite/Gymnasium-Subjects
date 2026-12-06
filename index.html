@@ -1241,8 +1241,10 @@
       const nick = document.getElementById('inputNick').value.trim();
       const grade = document.getElementById('inputGrade').value;
       if (!nick) return alert('Пожалуйста, введи свое имя или ник!');
+      if (!grade) return alert('Пожалуйста, выбери свой класс!');
       user = { nick, grade };
       storage.set('mattrek_user', JSON.stringify(user));
+      
       document.getElementById('profileModal').classList.remove('open');
       updateHeaderUI();
     }
