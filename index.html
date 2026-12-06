@@ -1,0 +1,1551 @@
+const GOOGLE_SCRIPT_URL = ""; <! ссылка на скрипт из Google Таблицы >
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Математика 5–6: Интерактивный практикум</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-light: #EFF6FF;
+      --success: #10B981;
+      --success-light: #ECFDF5;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --warning-bg: #FEF3C7;
+      --warning-text: #92400E;
+      --error: #EF4444;
+      --error-light: #FEF2F2;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: auto;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Отображение математических дробей через горизонтальную черту */
+    .math-expr {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      vertical-align: middle;
+    }
+    .mixed {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      vertical-align: middle;
+    }
+    .mixed-whole {
+      font-weight: 700;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+    .frac-top {
+      border-bottom: 2px solid currentColor;
+      padding: 0 4px 2px;
+      display: block;
+      text-align: center;
+      min-width: 16px;
+    }
+    .frac-bot {
+      padding: 2px 4px 0;
+      display: block;
+      text-align: center;
+      min-width: 16px;
+    }
+    .theory-content .frac-top {
+      border-bottom-width: 1.5px;
+      font-size: 0.9em;
+    }
+    .theory-content .frac-bot {
+      font-size: 0.9em;
+    }
+
+    /* Плашка разработки */
+    .dev-banner {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      padding: 7px 12px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #FDE68A;
+    }
+    .dev-banner span {
+      flex: 1;
+      text-align: center;
+    }
+    .dev-banner button {
+      background: none;
+      border: none;
+      color: var(--warning-text);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+
+    /* Шапка */
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: clamp(16px, 2.5vw, 20px);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Бейдж ученика */
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+    .user-pill:hover {
+      border-color: var(--primary);
+    }
+    .user-name {
+      font-weight: 600;
+      max-width: 120px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-score {
+      background: var(--success-light);
+      color: var(--success);
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    /* Верхние вкладки */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .nav-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.18);
+    }
+
+    /* Мобильный селектор тем */
+    .mobile-topic-picker {
+      display: none;
+      margin-bottom: 12px;
+    }
+    .mobile-topic-picker label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .mobile-select {
+      width: 100%;
+      padding: 12px 38px 12px 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      background: var(--card);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 18px;
+    }
+
+    /* Двухколоночный макет */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sidebar-header {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 4px 8px 6px;
+    }
+
+    .topic-item {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .topic-item:hover {
+      background: var(--bg);
+    }
+    .topic-item.selected {
+      background: var(--primary-light);
+      border-color: #BFDBFE;
+    }
+    .topic-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .topic-title {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    /* Рабочая зона */
+    .workspace {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    /* Подробная теория */
+    .theory-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .theory-box summary {
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .theory-box summary::-webkit-details-marker {
+      display: none;
+    }
+    .theory-box summary::after {
+      content: '▾';
+      font-size: 16px;
+      transition: transform 0.2s;
+    }
+    .theory-box[open] summary::after {
+      transform: rotate(180deg);
+    }
+    .theory-content {
+      margin-top: 10px;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+    .theory-content p {
+      margin-bottom: 8px;
+    }
+    .theory-example {
+      background: #FFFFFF;
+      border: 1px solid #DBEAFE;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-top: 6px;
+      font-size: 13.5px;
+    }
+
+    /* Карточка задания (разделение формулировки и выражения) */
+    .task-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .task-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .task-instruction {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .task-expression {
+      font-size: clamp(20px, 4.5vw, 26px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Ввод ответа: обычный и трехпольный дробный */
+    .input-area {
+      max-width: 400px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .answer-input {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 18px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      text-align: center;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .answer-input:focus {
+      border-color: var(--primary);
+    }
+
+    .frac-input-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px 20px;
+      border-radius: 14px;
+    }
+    .frac-whole-input {
+      width: 68px;
+      height: 54px;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+    }
+    .frac-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .frac-part-input {
+      width: 76px;
+      height: 42px;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px solid var(--border);
+      border-radius: 9px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+    }
+    .frac-line {
+      width: 84px;
+      height: 3px;
+      background: var(--text-main);
+      border-radius: 2px;
+    }
+    .frac-whole-input:focus, .frac-part-input:focus {
+      border-color: var(--primary);
+    }
+    .frac-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 400px;
+      margin: 14px auto 0;
+    }
+    .btn {
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    /* Обратная связь */
+    .feedback {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+      text-align: left;
+      line-height: 1.5;
+    }
+    .feedback.ok {
+      display: block;
+      background: var(--success-light);
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+    }
+    .feedback.err {
+      display: block;
+      background: var(--error-light);
+      border: 1px solid #FECACA;
+      color: #991B1B;
+    }
+    .feedback.warn {
+      display: block;
+      background: var(--warning-bg);
+      border: 1px solid #FDE68A;
+      color: var(--warning-text);
+    }
+
+    /* Пробный вариант ВПР */
+    .vpr-mode-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .vpr-exam-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--bg);
+    }
+    .vpr-exam-header {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    /* Рейтинг */
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .leaderboard-table th, .leaderboard-table td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .leaderboard-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 11.5px;
+      text-transform: uppercase;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 12.5px;
+      background: var(--bg);
+    }
+    .rank-1 { background: #FEF08A; color: #854D0E; }
+    .rank-2 { background: #E2E8F0; color: #334155; }
+    .rank-3 { background: #FED7AA; color: #9A3412; }
+
+    /* Модальное окно */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .modal-card h3 {
+      margin-bottom: 6px;
+      font-size: 19px;
+    }
+    .modal-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .field {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    @media (max-width: 820px) {
+      .app-wrapper {
+        padding: 10px 10px 18px;
+      }
+      .header {
+        padding: 10px 12px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+      }
+      .brand-title {
+        font-size: 15.5px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .nav-btn {
+        padding: 9px 6px;
+        font-size: 13px;
+      }
+      .main-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .sidebar {
+        display: none;
+      }
+      .mobile-topic-picker {
+        display: block;
+      }
+      .workspace {
+        padding: 14px 12px;
+        border-radius: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dev-banner" id="devBanner">
+    <span>🛠️ Образовательный ресурс находится в стадии наполнения и обновления.</span>
+    <button onclick="document.getElementById('devBanner').style.display='none'" title="Закрыть">×</button>
+  </div>
+
+  <div class="app-wrapper">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-logo">5–6</div>
+        <div>
+          <div class="brand-title">Математика 5–6: Интерактивный практикум</div>
+          <div class="brand-sub">Учебник Н.Я. Виленкина • Соответствует ФГОС</div>
+        </div>
+      </div>
+
+      <div class="user-pill" onclick="openProfileModal()" title="Нажмите, чтобы изменить имя">
+        <span>👤</span>
+        <span class="user-name" id="displayUserName">Имя</span>
+        <span class="user-score" id="displayUserScore">0 б.</span>
+      </div>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="switchTab('grade5', this)">📘 5 класс</button>
+      <button class="nav-btn" onclick="switchTab('grade6', this)">📗 6 класс</button>
+      <button class="nav-btn" onclick="switchTab('vpr', this)">🎯 ВПР 6 класс</button>
+      <button class="nav-btn" onclick="switchTab('rating', this)">🏆 Рейтинг</button>
+    </nav>
+
+    <div class="mobile-topic-picker" id="mobileTopicPicker">
+      <label for="mobileTopicSelect">Выберите тему:</label>
+      <select id="mobileTopicSelect" class="mobile-select" onchange="onMobileTopicChange(this.value)"></select>
+    </div>
+
+    <div id="trainerLayout" class="main-layout">
+      <aside class="sidebar" id="topicsSidebar"></aside>
+
+      <main class="workspace" id="singleTaskWorkspace">
+        <div id="vprModeSwitch" class="vpr-mode-bar" style="display:none;">
+          <button class="btn btn-primary" id="btnVprTrain" style="padding:8px 14px; font-size:13px;" onclick="setVprMode('train')">Тренировка по темам</button>
+          <button class="btn btn-secondary" id="btnVprExam" style="padding:8px 14px; font-size:13px;" onclick="setVprMode('exam')">📝 Сгенерировать вариант ВПР</button>
+        </div>
+
+        <details class="theory-box" id="theoryDetails">
+          <summary>📖 Подробная теория и правило из учебника</summary>
+          <div class="theory-content" id="theoryText"></div>
+        </details>
+
+        <div class="task-box">
+          <div class="task-badge" id="taskBadge">Тема</div>
+          <div class="task-instruction" id="taskInstruction">Вычислите:</div>
+          <div class="task-expression" id="taskExpression"></div>
+        </div>
+
+        <div class="input-area" id="inputArea">
+          <!-- Обычное текстовое/числовое поле -->
+          <input type="text" id="textAnswerInput" class="answer-input" placeholder="Введите ответ" autocomplete="off">
+
+          <!-- Трехпольный ввод для обыкновенных дробей и смешанных чисел -->
+          <div id="fracInputGroup" style="display:none; flex-direction:column; align-items:center; gap:6px;">
+            <div class="frac-input-wrapper">
+              <input type="number" id="inWhole" class="frac-whole-input" placeholder="Цел.">
+              <div class="frac-stack">
+                <input type="number" id="inNum" class="frac-part-input" placeholder="Числ.">
+                <div class="frac-line"></div>
+                <input type="number" id="inDen" class="frac-part-input" placeholder="Знам.">
+              </div>
+            </div>
+            <div class="frac-hint">Если целой части нет — оставьте левое поле пустым. Если ответ целое число — заполните только его.</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="checkAnswer()">Проверить</button>
+          <button class="btn btn-secondary" onclick="nextTask()">Следующий пример →</button>
+        </div>
+
+        <div id="feedbackBox" class="feedback"></div>
+      </main>
+
+      <!-- Блок генерации целого варианта ВПР -->
+      <section class="workspace" id="vprExamWorkspace" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:18px;">📝 Пробный вариант ВПР (6 класс)</h2>
+            <p style="font-size:13px; color:var(--text-muted);">Решите все задания варианта и нажмите «Завершить и проверить».</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary" style="padding:8px 12px; font-size:13px;" onclick="setVprMode('train')">← К тренировке</button>
+            <button class="btn btn-primary" style="padding:8px 12px; font-size:13px;" onclick="generateVprVariant()">🔄 Новый вариант</button>
+          </div>
+        </div>
+        <div id="vprVariantList"></div>
+        <button class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="gradeVprVariant()">Завершить и проверить вариант</button>
+        <div id="vprVariantResult" class="feedback"></div>
+      </section>
+    </div>
+
+    <section id="ratingWorkspace" class="workspace" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="font-size:18px;">🏆 Таблица лидеров</h2>
+          <p style="font-size:12.5px; color:var(--text-muted);">Баллы начисляются за каждый верно решенный пример.</p>
+        </div>
+        <button class="btn btn-secondary" style="padding:8px 14px;" onclick="loadLeaderboard()">🔄 Обновить</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Ученик</th>
+              <th>Класс</th>
+              <th>Решено</th>
+              <th>Баллы</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Загрузка рейтинга...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Окно ввода имени/ника -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-card">
+      <h3>Представься для рейтинга</h3>
+      <p>Имя сохранится в памяти твоего телефона или компьютера, чтобы копить баллы.</p>
+      <input type="text" id="inputNick" class="field" maxlength="24" placeholder="Имя или ник (например: Артём К.)">
+      <select id="inputGrade" class="field">
+        <option value="6А">6 «А» класс</option>
+        <option value="6Б">6 «Б» класс</option>
+        <option value="6В">6 «В» класс</option>
+        <option value="5 класс">5 класс</option>
+      </select>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveProfile()">Сохранить и начать</button>
+    </div>
+  </div>
+
+  <script>
+    // ВСТАВЬТЕ СЮДА ССЫЛКУ НА ВАШ ОПУБЛИКОВАННЫЙ GOOGLE APPS SCRIPT
+    const GOOGLE_SCRIPT_URL = "";
+
+    const storage = {
+      get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+      set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+    };
+
+    let user = JSON.parse(storage.get('mattrek_user') || 'null');
+    let localScore = Number(storage.get('mattrek_score') || 0);
+    let currentTab = 'grade5';
+    let currentTopic = null;
+    let currentTask = null;
+    let taskSolved = false;
+    let currentVprExam = [];
+
+    const gcd = (a, b) => b === 0 ? Math.abs(a) : gcd(b, a % b);
+    const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+    const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+    // HTML-генераторы для настоящих двухэтажных дробей
+    function F(n, d) {
+      return `<span class="frac"><span class="frac-top">${n}</span><span class="frac-bot">${d}</span></span>`;
+    }
+    function M(w, n, d) {
+      if (w === 0) return F(n, d);
+      return `<span class="mixed"><span class="mixed-whole">${w}</span>${F(n, d)}</span>`;
+    }
+    function formatFracHTML(n, d) {
+      if (d === 1) return `<b>${n}</b>`;
+      const sign = n < 0 ? '−' : '';
+      n = Math.abs(n);
+      if (n > d) {
+        const w = Math.floor(n / d);
+        const r = n % d;
+        return r === 0 ? `<b>${sign}${w}</b>` : `${sign}${M(w, r, d)}`;
+      }
+      return `${sign}${F(n, d)}`;
+    }
+
+    const TOPICS = {
+      grade5: [
+        {
+          id: 'g5_nat',
+          tag: 'Натуральные числа',
+          title: 'Округление натуральных чисел',
+          inputType: 'number',
+          theory: `<p><b>Правило округления:</b> подчеркните цифру разряда, до которого нужно округлить число. Посмотрите на следующую за ней цифру справа:</p>
+                   <p>• Если это <b>0, 1, 2, 3 или 4</b> — подчеркнутую цифру оставляем без изменений, а все цифры после нее заменяем нулями.<br>
+                   • Если это <b>5, 6, 7, 8 или 9</b> — подчеркнутую цифру увеличиваем на 1, а цифры справа заменяем нулями.</p>
+                   <div class="theory-example"><b>Пример:</b> Округлить 4 672 до сотен → 4 <u>6</u>72 ≈ 4 700 (так как после 6 стоит 7).</div>`,
+          gen() {
+            const num = rand(1240, 9870);
+            const res = Math.round(num / 100) * 100;
+            return {
+              instruction: 'Округлите число до сотен:',
+              expr: `${num}`,
+              ansVal: res, pts: 1,
+              sol: `В числе ${num} в разряде десятков стоит цифра ${Math.floor((num % 100) / 10)}. Округляем до сотен: <b>${res}</b>.`
+            };
+          }
+        },
+        {
+          id: 'g5_eq',
+          tag: 'Уравнения',
+          title: 'Решение уравнений (компоненты действий)',
+          inputType: 'number',
+          theory: `<p><b>Правила нахождения неизвестного компонента:</b></p>
+                   <p>• Чтобы найти неизвестное <b>слагаемое</b>, надо из суммы вычесть известное слагаемое.<br>
+                   • Чтобы найти неизвестное <b>уменьшаемое</b>, надо к разности прибавить вычитаемое.<br>
+                   • Чтобы найти неизвестное <b>вычитаемое</b>, надо из уменьшаемого вычесть разность.</p>
+                   <div class="theory-example"><b>Пример:</b> 45 − x = 18 → x = 45 − 18 → x = 27.</div>`,
+          gen() {
+            const type = rand(1, 2);
+            if (type === 1) {
+              const x = rand(14, 48);
+              const b = rand(15, 40);
+              return {
+                instruction: 'Решите уравнение (найдите x):',
+                expr: `(x + ${b}) − 12 = ${x + b - 12}`,
+                ansVal: x, pts: 1,
+                sol: `x + ${b} = ${x + b - 12} + 12 = ${x + b}; значит x = ${x + b} − ${b} = <b>${x}</b>.`
+              };
+            } else {
+              const x = rand(12, 35);
+              const a = x + rand(15, 45);
+              return {
+                instruction: 'Решите уравнение (найдите x):',
+                expr: `${a} − x = ${a - x}`,
+                ansVal: x, pts: 1,
+                sol: `Неизвестно вычитаемое: x = ${a} − ${a - x} = <b>${x}</b>.`
+              };
+            }
+          }
+        },
+        {
+          id: 'g5_mixed',
+          tag: 'Обыкновенные дроби',
+          title: 'Перевод неправильной дроби в смешанное число',
+          inputType: 'fraction',
+          theory: `<p><b>Чтобы из неправильной дроби выделить целую часть:</b></p>
+                   <p>1. Разделите с остатком числитель на знаменатель.<br>
+                   2. Неполное частное запишите в <b>целую часть</b>.<br>
+                   3. Остаток (если он есть) запишите в <b>числитель</b>, а <b>знаменатель</b> оставьте прежним.</p>
+                   <div class="theory-example"><b>Пример:</b> ${F(17, 5)} = 3 (ост. 2) = ${M(3, 2, 5)}.</div>`,
+          gen() {
+            const d = rand(3, 9);
+            const w = rand(2, 6);
+            const r = rand(1, d - 1);
+            const top = w * d + r;
+            return {
+              instruction: 'Выделите целую часть из неправильной дроби:',
+              expr: F(top, d),
+              ansNum: top, ansDen: d, ansVal: top / d, pts: 1,
+              sol: `Делим ${top} на ${d}: получаем ${w} целых и остаток ${r}. Ответ: ${M(w, r, d)}.`
+            };
+          }
+        },
+        {
+          id: 'g5_add_sub',
+          tag: 'Обыкновенные дроби',
+          title: 'Сложение и вычитание смешанных чисел',
+          inputType: 'fraction',
+          theory: `<p><b>Вычитание смешанных чисел с переходом через единицу:</b></p>
+                   <p>Если дробная часть уменьшаемого меньше дробной части вычитаемого, нужно «занять» единицу у целой части и представить ее в виде дроби со знаменателем, равным знаменателю дробной части.</p>
+                   <div class="theory-example"><b>Пример:</b> ${M(4, 2, 7)} − ${M(1, 5, 7)} = ${M(3, 9, 7)} − ${M(1, 5, 7)} = ${M(2, 4, 7)}.</div>`,
+          gen() {
+            const d = rand(5, 11);
+            const w1 = rand(4, 8);
+            const w2 = rand(1, w1 - 2);
+            const n1 = rand(1, d - 3);
+            const n2 = rand(n1 + 1, d - 1);
+            const resNum = (w1 * d + n1) - (w2 * d + n2);
+            const g = gcd(resNum, d);
+            return {
+              instruction: 'Вычислите значение выражения:',
+              expr: `<span class="math-expr">${M(w1, n1, d)} − ${M(w2, n2, d)}</span>`,
+              ansNum: resNum / g, ansDen: d / g, ansVal: resNum / d, pts: 1,
+              sol: `Занимаем 1 у целой части ${w1}: получаем ${M(w1 - 1, n1 + d, d)}. Вычитаем ${M(w2, n2, d)} и сокращаем при необходимости: ${formatFracHTML(resNum / g, d / g)}.`
+            };
+          }
+        },
+        {
+          id: 'g5_dec',
+          tag: 'Десятичные дроби',
+          title: 'Действия с десятичными дробями',
+          inputType: 'number',
+          theory: `<p><b>Умножение десятичных дробей:</b> выполните умножение, не обращая внимания на запятые, а затем в полученном произведении отделите запятой справа столько цифр, сколько их стоит после запятой в обоих множителях вместе.</p>
+                   <div class="theory-example"><b>Пример:</b> 1,4 · 0,3 → 14 · 3 = 42 → отделяем 2 знака → 0,42.</div>`,
+          gen() {
+            const a = rand(12, 45) / 10;
+            const b = rand(2, 9) / 10;
+            const res = Math.round(a * b * 100) / 100;
+            return {
+              instruction: 'Вычислите произведение:',
+              expr: `${String(a).replace('.', ',')} · ${String(b).replace('.', ',')}`,
+              ansVal: res, pts: 1,
+              sol: `Умножаем ${a * 10} · ${b * 10} = ${Math.round(res * 100)}. Отделяем 2 знака запятой справа: <b>${String(res).replace('.', ',')}</b>.`
+            };
+          }
+        },
+        {
+          id: 'g5_percent',
+          tag: 'Проценты',
+          title: 'Нахождение процента от числа',
+          inputType: 'number',
+          theory: `<p><b>Процент</b> — это сотая часть числа (1% = 0,01).</p>
+                   <p>Чтобы найти процент от числа, нужно перевести проценты в десятичную дробь (разделить на 100) и умножить данное число на эту дробь.</p>
+                   <div class="theory-example"><b>Пример:</b> 20% от 350 → 350 · 0,20 = 70.</div>`,
+          gen() {
+            const base = rand(2, 12) * 50;
+            const p = [10, 20, 25, 30, 40][rand(0, 4)];
+            const ans = base * p / 100;
+            return {
+              instruction: `Найдите ${p}% от числа:`,
+              expr: `${base}`,
+              ansVal: ans, pts: 1,
+              sol: `${p}% = ${p / 100}. Умножаем: ${base} · ${String(p / 100).replace('.', ',')} = <b>${ans}</b>.`
+            };
+          }
+        }
+      ],
+      grade6: [
+        {
+          id: 'g6_div',
+          tag: 'Делимость чисел',
+          title: 'НОД и НОК натуральных чисел',
+          inputType: 'number',
+          theory: `<p><b>Наибольший общий делитель (НОД)</b> — наибольшее натуральное число, на которое делятся без остатка оба числа.</p>
+                   <p><b>Наименьшее общее кратное (НОК)</b> — наименьшее натуральное число, которое делится без остатка на каждое из данных чисел.</p>
+                   <div class="theory-example"><b>Пример:</b> НОК(6; 8) = 24, так как 24 делится и на 6, и на 8.</div>`,
+          gen() {
+            const pairs = [[6, 8], [12, 18], [15, 20], [8, 12], [9, 12], [14, 21]];
+            const [a, b] = pairs[rand(0, pairs.length - 1)];
+            const ans = lcm(a, b);
+            return {
+              instruction: 'Найдите наименьшее общее кратное:',
+              expr: `НОК(${a}; ${b})`,
+              ansVal: ans, pts: 1,
+              sol: `Кратны большему числу ${b}: ${b}, ${b * 2}, ${b * 3}... Наименьшее, делящееся на ${a}, равно <b>${ans}</b>.`
+            };
+          }
+        },
+        {
+          id: 'g6_reduce',
+          tag: 'Основное свойство дроби',
+          title: 'Сокращение обыкновенных дробей',
+          inputType: 'fraction',
+          theory: `<p><b>Основное свойство дроби:</b> если числитель и знаменатель дроби умножить или разделить на одно и то же натуральное число, то получится равная ей дробь.</p>
+                   <p>Деление числителя и знаменателя на их общий делитель (отличный от 1) называют <b>сокращением дроби</b>. Дробь сокращают до тех пор, пока она не станет несократимой.</p>
+                   <div class="theory-example"><b>Пример:</b> ${F(18, 24)} = ${F('18 : 6', '24 : 6')} = ${F(3, 4)}.</div>`,
+          gen() {
+            const k = rand(3, 9);
+            let a = rand(2, 7), b = rand(a + 1, 11);
+            while (gcd(a, b) !== 1) b++;
+            return {
+              instruction: 'Сократите дробь до несократимого вида:',
+              expr: F(a * k, b * k),
+              ansNum: a, ansDen: b, ansVal: a / b, pts: 1,
+              sol: `Находим НОД(${a * k}; ${b * k}) = ${k}. Делим числитель и знаменатель на ${k}, получаем ${F(a, b)}.`
+            };
+          }
+        },
+        {
+          id: 'g6_diff_den',
+          tag: 'Сложение и вычитание',
+          title: 'Сложение и вычитание с разными знаменателями',
+          inputType: 'fraction',
+          theory: `<p><b>Алгоритм сложения (вычитания) дробей с разными знаменателями:</b></p>
+                   <p>1. Найдите наименьший общий знаменатель (НОК знаменателей).<br>
+                   2. Найдите дополнительные множители для каждой дроби (разделите НОК на каждый знаменатель).<br>
+                   3. Умножьте числители на дополнительные множители, сложите (вычтите) их и сократите результат.</p>
+                   <div class="theory-example"><b>Пример:</b> ${F(1, 4)} + ${F(1, 6)} = ${F(3, 12)} + ${F(2, 12)} = ${F(5, 12)}.</div>`,
+          gen() {
+            const pairs = [[4, 6], [6, 9], [8, 12], [5, 10], [6, 8], [9, 12], [4, 10]];
+            const [d1, d2] = pairs[rand(0, pairs.length - 1)];
+            const n1 = rand(1, d1 - 1);
+            const n2 = rand(1, d2 - 1);
+            const common = lcm(d1, d2);
+            const m1 = common / d1, m2 = common / d2;
+            const top = n1 * m1 + n2 * m2;
+            const g = gcd(top, common);
+            return {
+              instruction: 'Вычислите сумму дробей:',
+              expr: `<span class="math-expr">${F(n1, d1)} + ${F(n2, d2)}</span>`,
+              ansNum: top / g, ansDen: common / g, ansVal: top / common, pts: 1,
+              sol: `НОК(${d1}; ${d2}) = ${common}. Дополнительные множители: ${m1} и ${m2}. Получаем ${F(n1 * m1, common)} + ${F(n2 * m2, common)} = ${formatFracHTML(top / g, common / g)}.`
+            };
+          }
+        },
+        {
+          id: 'g6_mul',
+          tag: 'Умножение и деление',
+          title: 'Умножение обыкновенных дробей',
+          inputType: 'fraction',
+          theory: `<p><b>Чтобы умножить дробь на дробь</b>, надо перемножить отдельно их числители и отдельно знаменатели, и первое произведение записать числителем, а второе — знаменателем (удобно сокращать до умножения!).</p>
+                   <p>При умножении смешанных чисел их предварительно переводят в неправильные дроби.</p>
+                   <div class="theory-example"><b>Пример:</b> ${F(3, 8)} · ${F(4, 9)} = ${F('3 · 4', '8 · 9')} = ${F(1, 6)}.</div>`,
+          gen() {
+            const a = rand(2, 7), b = rand(3, 9), c = rand(2, 7), d = rand(3, 9);
+            const top = a * c, bot = b * d;
+            const g = gcd(top, bot);
+            return {
+              instruction: 'Вычислите произведение дробей:',
+              expr: `<span class="math-expr">${F(a, b)} · ${F(c, d)}</span>`,
+              ansNum: top / g, ansDen: bot / g, ansVal: top / bot, pts: 1,
+              sol: `Перемножаем числители и знаменатели: ${F(`${a} · ${c}`, `${b} · ${d}`)} = ${F(top, bot)} = ${formatFracHTML(top / g, bot / g)}.`
+            };
+          }
+        },
+        {
+          id: 'g6_div_frac',
+          tag: 'Умножение и деление',
+          title: 'Деление обыкновенных дробей',
+          inputType: 'fraction',
+          theory: `<p><b>Правило деления дробей:</b> чтобы разделить одну дробь на другую, надо делимое умножить на число, обратное делителю (то есть «перевернуть» вторую дробь и заменить деление умножением).</p>
+                   <div class="theory-example"><b>Пример:</b> ${F(2, 5)} : ${F(3, 10)} = ${F(2, 5)} · ${F(10, 3)} = ${F(4, 3)} = ${M(1, 1, 3)}.</div>`,
+          gen() {
+            const a = rand(2, 7), b = rand(3, 9), c = rand(2, 7), d = rand(3, 9);
+            const top = a * d, bot = b * c;
+            const g = gcd(top, bot);
+            return {
+              instruction: 'Вычислите частное дробей:',
+              expr: `<span class="math-expr">${F(a, b)} : ${F(c, d)}</span>`,
+              ansNum: top / g, ansDen: bot / g, ansVal: top / bot, pts: 1,
+              sol: `Заменяем деление умножением на обратную дробь: ${F(a, b)} · ${F(d, c)} = ${F(top, bot)} = ${formatFracHTML(top / g, bot / g)}.`
+            };
+          }
+        },
+        {
+          id: 'g6_prop',
+          tag: 'Отношения и пропорции',
+          title: 'Основное свойство пропорции',
+          inputType: 'number',
+          theory: `<p><b>Пропорция</b> — это равенство двух отношений: ${F('a', 'b')} = ${F('c', 'd')}.</p>
+                   <p><b>Основное свойство пропорции:</b> в верной пропорции произведение крайних членов равно произведению средних: <b>a · d = b · c</b>.</p>
+                   <div class="theory-example"><b>Пример:</b> ${F(3, 4)} = ${F('x', 20)} → x = (3 · 20) : 4 = 15.</div>`,
+          gen() {
+            const k = rand(2, 6);
+            const a = rand(2, 8);
+            const b = rand(2, 9);
+            return {
+              instruction: 'Найдите неизвестный член пропорции (x):',
+              expr: `<span class="math-expr">${F(a, b)} = ${F('x', b * k)}</span>`,
+              ansVal: a * k, pts: 1,
+              sol: `По основному свойству пропорции: x = (${a} · ${b * k}) : ${b} = <b>${a * k}</b>.`
+            };
+          }
+        },
+        {
+          id: 'g6_rat',
+          tag: 'Рациональные числа',
+          title: 'Сложение и вычитание отрицательных чисел',
+          inputType: 'number',
+          theory: `<p>• <b>Чтобы сложить два отрицательных числа</b>, надо сложить их модули и поставить перед результатом знак «−».</p>
+                   <p>• <b>Чтобы сложить два числа с разными знаками</b>, надо из большего модуля слагаемых вычесть меньший и поставить перед полученным числом знак того слагаемого, модуль которого больше.</p>
+                   <div class="theory-example"><b>Пример:</b> −14 + 9 = −(14 − 9) = −5; &nbsp; −7 − 8 = −15.</div>`,
+          gen() {
+            const a = -rand(5, 19);
+            const b = rand(4, 24);
+            const res = a + b;
+            return {
+              instruction: 'Вычислите значение выражения:',
+              expr: `${a} + ${b}`,
+              ansVal: res, pts: 1,
+              sol: `Сравниваем модули чисел ${a} и ${b}: вычитаем из большего модуля меньший и ставим знак числа с большим модулем. Ответ: <b>${res}</b>.`
+            };
+          }
+        }
+      ],
+      vpr: [
+        {
+          id: 'vpr_1',
+          tag: 'Задание №1–2 ФИОКО',
+          title: 'Действия со смешанными числами и дробями',
+          inputType: 'fraction',
+          theory: `<p>В заданиях №1 и №2 ВПР проверяется порядок действий с обыкновенными и десятичными дробями. Сначала выполните действие в скобках, затем умножение или деление.</p>`,
+          gen() {
+            const a = rand(2, 4), b = rand(1, 3), d = 4, c = rand(2, 6);
+            const top = (a * d + b) * c;
+            const g = gcd(top, d);
+            return {
+              instruction: 'Найдите значение выражения:',
+              expr: `<span class="math-expr">(${M(a, b, d)}) · ${c}</span>`,
+              ansNum: top / g, ansDen: d / g, ansVal: top / d, pts: 2,
+              sol: `Переводим смешанное число в неправильную дробь: ${F(a * d + b, d)} · ${c} = ${formatFracHTML(top / g, d / g)}.`
+            };
+          }
+        },
+        {
+          id: 'vpr_part',
+          tag: 'Задание №3 ФИОКО',
+          title: 'Нахождение числа по его части',
+          inputType: 'number',
+          theory: `<p>Если величину уменьшили на ${F('m', 'n')} этой величины, то осталось 1 − ${F('m', 'n')} = ${F('n − m', 'n')}. Чтобы найти исходное число, разделите полученное значение на оставшуюся дробь.</p>`,
+          gen() {
+            const den = rand(4, 9);
+            const num = rand(2, den - 1);
+            const partVal = num * rand(3, 8);
+            const whole = (partVal / num) * den;
+            return {
+              instruction: 'Решите текстовую задачу:',
+              expr: `<span style="font-size:16px; font-weight:500;">Задуманное число уменьшили на ${F(den - num, den)} этого числа, и получилось ${partVal}. Какое число задумали?</span>`,
+              ansVal: whole, pts: 2,
+              sol: `После уменьшения осталось ${F(num, den)} числа, что равно ${partVal}. Все число: ${partVal} : ${num} · ${den} = <b>${whole}</b>.`
+            };
+          }
+        },
+        {
+          id: 'vpr_percent',
+          tag: 'Задание №5 ФИОКО',
+          title: 'Задачи на проценты и изменение цены',
+          inputType: 'number',
+          theory: `<p>При уценке товара на <i>p</i>% его новая стоимость составляет (100 − <i>p</i>)% от первоначальной.</p>`,
+          gen() {
+            const price = rand(4, 15) * 100;
+            const disc = [10, 15, 20, 25, 30][rand(0, 4)];
+            const finalPrice = price * (100 - disc) / 100;
+            return {
+              instruction: 'Решите задачу (в ответе укажите только число):',
+              expr: `<span style="font-size:16px; font-weight:500;">Товар стоил ${price} руб. Его уценили на ${disc}%. Сколько рублей теперь стоит товар?</span>`,
+              ansVal: finalPrice, pts: 2,
+              sol: `Размер скидки: ${price} · ${disc / 100} = ${price * disc / 100} руб. Новая цена: ${price} − ${price * disc / 100} = <b>${finalPrice}</b> руб.`
+            };
+          }
+        }
+      ]
+    };
+
+    function updateHeaderUI() {
+      document.getElementById('displayUserName').textContent = user ? user.nick : 'Имя';
+      document.getElementById('displayUserScore').textContent = `${localScore} б.`;
+    }
+
+    function openProfileModal() {
+      if (user) {
+        document.getElementById('inputNick').value = user.nick;
+        document.getElementById('inputGrade').value = user.grade;
+      }
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    function saveProfile() {
+      const nick = document.getElementById('inputNick').value.trim();
+      const grade = document.getElementById('inputGrade').value;
+      if (!nick) return alert('Пожалуйста, введи свое имя или ник!');
+      user = { nick, grade };
+      storage.set('mattrek_user', JSON.stringify(user));
+      document.getElementById('profileModal').classList.remove('open');
+      updateHeaderUI();
+    }
+
+    function switchTab(tab, btnEl) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      const isMobile = window.innerWidth <= 820;
+
+      if (tab === 'rating') {
+        document.getElementById('trainerLayout').style.display = 'none';
+        document.getElementById('mobileTopicPicker').style.display = 'none';
+        document.getElementById('ratingWorkspace').style.display = 'block';
+        loadLeaderboard();
+        return;
+      }
+
+      document.getElementById('trainerLayout').style.display = isMobile ? 'block' : 'grid';
+      document.getElementById('mobileTopicPicker').style.display = isMobile ? 'block' : 'none';
+      document.getElementById('ratingWorkspace').style.display = 'none';
+      document.getElementById('vprModeSwitch').style.display = tab === 'vpr' ? 'flex' : 'none';
+      setVprMode('train');
+      renderNavigation();
+    }
+
+    function setVprMode(mode) {
+      if (mode === 'exam') {
+        document.getElementById('singleTaskWorkspace').style.display = 'none';
+        document.getElementById('vprExamWorkspace').style.display = 'block';
+        generateVprVariant();
+      } else {
+        document.getElementById('singleTaskWorkspace').style.display = 'block';
+        document.getElementById('vprExamWorkspace').style.display = 'none';
+      }
+    }
+
+    function renderNavigation() {
+      const list = TOPICS[currentTab] || [];
+      const sidebar = document.getElementById('topicsSidebar');
+      const mobileSelect = document.getElementById('mobileTopicSelect');
+
+      sidebar.innerHTML = '<div class="sidebar-header">Темы раздела</div>';
+      mobileSelect.innerHTML = '';
+
+      list.forEach((t, idx) => {
+        const item = document.createElement('div');
+        item.className = 'topic-item' + (idx === 0 ? ' selected' : '');
+        item.dataset.id = t.id;
+        item.innerHTML = `<span class="topic-tag">${t.tag}</span><div class="topic-title">${t.title}</div>`;
+        item.onclick = () => {
+          setVprMode('train');
+          document.querySelectorAll('.topic-item').forEach(c => c.classList.remove('selected'));
+          item.classList.add('selected');
+          mobileSelect.value = t.id;
+          selectTopic(t);
+        };
+        sidebar.appendChild(item);
+
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = `${t.title}`;
+        mobileSelect.appendChild(opt);
+      });
+
+      if (list.length > 0) selectTopic(list[0]);
+    }
+
+    function onMobileTopicChange(topicId) {
+      const list = TOPICS[currentTab] || [];
+      const found = list.find(t => t.id === topicId);
+      if (found) {
+        setVprMode('train');
+        document.querySelectorAll('.topic-item').forEach(c => c.classList.toggle('selected', c.dataset.id === topicId));
+        selectTopic(found);
+      }
+    }
+
+    function selectTopic(topic) {
+      currentTopic = topic;
+      document.getElementById('theoryText').innerHTML = topic.theory;
+      document.getElementById('taskBadge').textContent = topic.tag;
+
+      const isFrac = topic.inputType === 'fraction';
+      document.getElementById('textAnswerInput').style.display = isFrac ? 'none' : 'block';
+      document.getElementById('fracInputGroup').style.display = isFrac ? 'flex' : 'none';
+      nextTask();
+    }
+
+    function nextTask() {
+      if (!currentTopic) return;
+      currentTask = currentTopic.gen();
+      taskSolved = false;
+      document.getElementById('taskInstruction').textContent = currentTask.instruction;
+      document.getElementById('taskExpression').innerHTML = currentTask.expr;
+
+      document.getElementById('textAnswerInput').value = '';
+      document.getElementById('inWhole').value = '';
+      document.getElementById('inNum').value = '';
+      document.getElementById('inDen').value = '';
+
+      const fb = document.getElementById('feedbackBox');
+      fb.className = 'feedback';
+      fb.innerHTML = '';
+    }
+
+    function checkAnswer() {
+      const fb = document.getElementById('feedbackBox');
+
+      if (currentTopic.inputType === 'fraction') {
+        const wRaw = document.getElementById('inWhole').value.trim();
+        const nRaw = document.getElementById('inNum').value.trim();
+        const dRaw = document.getElementById('inDen').value.trim();
+
+        if (!wRaw && !nRaw && !dRaw) {
+          fb.className = 'feedback warn';
+          fb.innerHTML = '⚠️ Заполните поля ответа (целую часть, числитель и знаменатель).';
+          return;
+        }
+        if ((nRaw && !dRaw) || (!nRaw && dRaw)) {
+          fb.className = 'feedback warn';
+          fb.innerHTML = '⚠️ У дроби должны быть заполнены и числитель, и знаменатель.';
+          return;
+        }
+
+        const w = wRaw ? parseInt(wRaw, 10) : 0;
+        const n = nRaw ? parseInt(nRaw, 10) : 0;
+        const d = dRaw ? parseInt(dRaw, 10) : 1;
+
+        if (d === 0) {
+          fb.className = 'feedback err';
+          fb.innerHTML = '❌ Знаменатель не может быть равен нулю!';
+          return;
+        }
+
+        const sign = w < 0 ? -1 : 1;
+        const totalNum = sign * (Math.abs(w) * d + Math.abs(n));
+        const userVal = totalNum / d;
+
+        if (Math.abs(userVal - currentTask.ansVal) < 1e-6) {
+          if (n !== 0 && gcd(Math.abs(n), Math.abs(d)) > 1) {
+            fb.className = 'feedback warn';
+            fb.innerHTML = `🟡 Значение верное, но дробную часть ${F(n, d)} можно еще сократить на <b>${gcd(Math.abs(n), Math.abs(d))}</b>!`;
+            return;
+          }
+          if (Math.abs(n) >= Math.abs(d) && d > 1) {
+            fb.className = 'feedback warn';
+            fb.innerHTML = `🟡 Значение верное, но дробная часть ${F(n, d)} неправильная — выделите из нее целую часть!`;
+            return;
+          }
+          markCorrect(fb);
+        } else {
+          fb.className = 'feedback err';
+          fb.innerHTML = `❌ <b>Пока неверно.</b> Попробуйте еще раз или разберите решение:<br>${currentTask.sol}`;
+        }
+      } else {
+        const raw = document.getElementById('textAnswerInput').value.trim().replace(',', '.');
+        if (!raw || isNaN(Number(raw))) {
+          fb.className = 'feedback warn';
+          fb.innerHTML = '⚠️ Введите число в поле ответа.';
+          return;
+        }
+        const userVal = Number(raw);
+        if (Math.abs(userVal - currentTask.ansVal) < 1e-6) {
+          markCorrect(fb);
+        } else {
+          fb.className = 'feedback err';
+          fb.innerHTML = `❌ <b>Пока неверно.</b> Разбор решения:<br>${currentTask.sol}`;
+        }
+      }
+    }
+
+    function markCorrect(fb) {
+      fb.className = 'feedback ok';
+      if (!taskSolved) {
+        taskSolved = true;
+        const pts = currentTask.pts || 1;
+        localScore += pts;
+        storage.set('mattrek_score', String(localScore));
+        updateHeaderUI();
+        sendScoreToSheet(currentTopic.title, pts);
+        fb.innerHTML = `✅ <b>Верно! +${pts} балл(а) в рейтинг.</b><br>${currentTask.sol}`;
+      } else {
+        fb.innerHTML = `✅ <b>Верно!</b> (Баллы за этот пример уже начислены, нажмите «Следующий пример»).`;
+      }
+    }
+
+    // Генерация пробного варианта ВПР (6 класс)
+    function generateVprVariant() {
+      const container = document.getElementById('vprVariantList');
+      const resBox = document.getElementById('vprVariantResult');
+      resBox.className = 'feedback';
+      resBox.innerHTML = '';
+
+      // Собираем 6 задач из разных тем 5-6 класса и ВПР
+      const pool = [
+        TOPICS.vpr[0].gen(),
+        TOPICS.grade6[2].gen(),
+        TOPICS.vpr[1].gen(),
+        TOPICS.grade6[5].gen(),
+        TOPICS.vpr[2].gen(),
+        TOPICS.grade6[6].gen()
+      ];
+      currentVprExam = pool;
+
+      container.innerHTML = pool.map((t, idx) => `
+        <div class="vpr-exam-card">
+          <div class="vpr-exam-header">Задание №${idx + 1}</div>
+          <div style="font-size:13.5px; color:var(--text-muted); margin-bottom:6px;">${t.instruction}</div>
+          <div style="font-size:17px; font-weight:700; margin-bottom:10px;">${t.expr}</div>
+          <input type="text" id="vpr_ans_${idx}" class="field" style="margin-bottom:0; background:#fff;" placeholder="Ваш ответ (например: 5 или 2 1/3)">
+        </div>
+      `).join('');
+    }
+
+    function parseSimpleFracOrNum(str) {
+      str = str.trim().replace(',', '.').replace(/\s+/g, ' ');
+      if (!str) return NaN;
+      const m1 = str.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);
+      if (m1) return (parseInt(m1[1]) < 0 ? -1 : 1) * (Math.abs(parseInt(m1[1])) + parseInt(m1[2]) / parseInt(m1[3]));
+      const m2 = str.match(/^(-?\d+)\/(\d+)$/);
+      if (m2) return parseInt(m2[1]) / parseInt(m2[2]);
+      return Number(str);
+    }
+
+    function gradeVprVariant() {
+      let score = 0;
+      const total = currentVprExam.length;
+      currentVprExam.forEach((t, idx) => {
+        const inp = document.getElementById(`vpr_ans_${idx}`);
+        const val = parseSimpleFracOrNum(inp.value);
+        if (!isNaN(val) && Math.abs(val - t.ansVal) < 1e-6) {
+          score++;
+          inp.style.borderColor = 'var(--success)';
+        } else {
+          inp.style.borderColor = 'var(--error)';
+        }
+      });
+
+      const pct = Math.round((score / total) * 100);
+      const mark = pct >= 85 ? 5 : pct >= 65 ? 4 : pct >= 45 ? 3 : 2;
+      const resBox = document.getElementById('vprVariantResult');
+      resBox.className = mark >= 4 ? 'feedback ok' : 'feedback warn';
+      resBox.innerHTML = `📊 <b>Результат пробного варианта:</b> решено <b>${score} из ${total}</b> (${pct}%). Рекомендуемая отметка: <b>«${mark}»</b>.`;
+
+      if (score > 0) {
+        localScore += score;
+        storage.set('mattrek_score', String(localScore));
+        updateHeaderUI();
+        sendScoreToSheet('Пробный вариант ВПР', score);
+      }
+    }
+
+    async function sendScoreToSheet(topicName, points) {
+      if (!GOOGLE_SCRIPT_URL || !user) return;
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: user.nick, grade: user.grade, topic: topicName, points: points })
+        });
+      } catch (e) {}
+    }
+
+    async function loadLeaderboard() {
+      const tbody = document.getElementById('leaderboardBody');
+      if (!GOOGLE_SCRIPT_URL) {
+        const rows = user ? [{ name: user.nick, grade: user.grade, solved: localScore, points: localScore }] : [];
+        tbody.innerHTML = rows.length
+          ? rows.map((r, i) => `<tr><td><span class="rank-badge rank-1">${i + 1}</span></td><td><b>${r.name}</b></td><td>${r.grade}</td><td>${r.solved}</td><td><b>${r.points}</b></td></tr>`).join('')
+          : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Решите первый пример, чтобы попасть в рейтинг!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Загрузка данных...</td></tr>`;
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL);
+        const data = await res.json();
+        if (!data || data.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Пока никто не набрал баллов. Станьте первым!</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = data.map((row, idx) => {
+          const rankClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : '';
+          return `<tr><td><span class="rank-badge ${rankClass}">${idx + 1}</span></td><td><b>${row.name}</b></td><td>${row.grade}</td><td>${row.solved}</td><td><b style="color:var(--primary);">${row.points}</b></td></tr>`;
+        }).join('');
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--error);">Не удалось загрузить рейтинг.</td></tr>`;
+      }
+    }
+
+    if (window.innerWidth > 820) {
+      document.getElementById('theoryDetails').setAttribute('open', '');
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentTab === 'rating') return;
+      const isMobile = window.innerWidth <= 820;
+      document.getElementById('trainerLayout').style.display = isMobile ? 'block' : 'grid';
+      document.getElementById('mobileTopicPicker').style.display = isMobile ? 'block' : 'none';
+    });
+
+    updateHeaderUI();
+    renderNavigation();
+    if (!user) setTimeout(openProfileModal, 500);
+  </script>
+</body>
+</html>
