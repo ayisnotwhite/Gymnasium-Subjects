@@ -97,7 +97,6 @@
       font-size: 0.9em;
     }
 
-    /* Плашка разработки */
     .dev-banner {
       background: var(--warning-bg);
       color: var(--warning-text);
@@ -130,7 +129,6 @@
       padding: 16px 20px;
     }
 
-    /* Шапка */
     .header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -175,7 +173,6 @@
       color: var(--text-muted);
     }
 
-    /* Бейдж ученика */
     .user-pill {
       display: flex;
       align-items: center;
@@ -208,7 +205,6 @@
       font-size: 12px;
     }
 
-    /* Верхние вкладки */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -235,7 +231,6 @@
       box-shadow: 0 3px 10px rgba(37, 99, 235, 0.18);
     }
 
-    /* Мобильный селектор тем */
     .mobile-topic-picker {
       display: none;
       margin-bottom: 12px;
@@ -266,10 +261,9 @@
       background-size: 18px;
     }
 
-    /* Двухколоночный макет */
     .main-layout {
       display: grid;
-      grid-template-columns: 300px 1fr;
+      grid-template-columns: 310px 1fr;
       gap: 16px;
       align-items: start;
     }
@@ -282,6 +276,8 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+      max-height: 82vh;
+      overflow-y: auto;
     }
     .sidebar-header {
       font-size: 11.5px;
@@ -321,7 +317,6 @@
       line-height: 1.3;
     }
 
-    /* Рабочая зона */
     .workspace {
       background: var(--card);
       border: 1px solid var(--border);
@@ -330,7 +325,6 @@
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
     }
 
-    /* Подробная теория */
     .theory-box {
       background: var(--primary-light);
       border-left: 4px solid var(--primary);
@@ -376,7 +370,6 @@
       font-size: 13.5px;
     }
 
-    /* Карточка задания (разделение формулировки и выражения) */
     .task-box {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -385,13 +378,28 @@
       text-align: center;
       margin-bottom: 16px;
     }
+    .task-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
     .task-badge {
       font-size: 11px;
       font-weight: 700;
       color: var(--primary);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin-bottom: 8px;
+    }
+    .points-pill {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--success-light);
+      color: var(--success);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
     .task-instruction {
       font-size: 16px;
@@ -410,8 +418,13 @@
       justify-content: center;
       flex-wrap: wrap;
     }
+    .word-problem {
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.55;
+      max-width: 600px;
+    }
 
-    /* Ввод ответа: обычный и трехпольный дробный */
     .input-area {
       max-width: 400px;
       margin: 0 auto 14px;
@@ -520,7 +533,6 @@
       border: 1px solid var(--border);
     }
 
-    /* Обратная связь */
     .feedback {
       margin-top: 14px;
       padding: 13px 15px;
@@ -549,7 +561,6 @@
       color: var(--warning-text);
     }
 
-    /* Пробный вариант ВПР */
     .vpr-mode-bar {
       display: flex;
       gap: 8px;
@@ -570,7 +581,6 @@
       margin-bottom: 4px;
     }
 
-    /* Рейтинг */
     .leaderboard-table {
       width: 100%;
       border-collapse: collapse;
@@ -603,7 +613,6 @@
     .rank-2 { background: #E2E8F0; color: #334155; }
     .rank-3 { background: #FED7AA; color: #9A3412; }
 
-    /* Модальное окно */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -688,7 +697,7 @@
 <body>
 
   <div class="dev-banner" id="devBanner">
-    <span>🛠️ Образовательный ресурс находится в стадии наполнения и обновления.</span>
+    <span>🛠️ Образовательный ресурс МБОУ Гимназия № 7 (ФГОС 5–6 классы) • В стадии наполнения.</span>
     <button onclick="document.getElementById('devBanner').style.display='none'" title="Закрыть">×</button>
   </div>
 
@@ -698,7 +707,7 @@
         <div class="brand-logo">5–6</div>
         <div>
           <div class="brand-title">Математика 5–6: Интерактивный практикум</div>
-          <div class="brand-sub">Учебник Н.Я. Виленкина • Соответствует ФГОС</div>
+          <div class="brand-sub">Рабочая программа по ФГОС (5 кл. — 1 балл, 6 кл. — 2 балла)</div>
         </div>
       </div>
 
@@ -710,14 +719,14 @@
     </header>
 
     <nav class="nav-tabs">
-      <button class="nav-btn active" onclick="switchTab('grade5', this)">📘 5 класс</button>
-      <button class="nav-btn" onclick="switchTab('grade6', this)">📗 6 класс</button>
+      <button class="nav-btn active" onclick="switchTab('grade5', this)">📘 5 класс (1 б.)</button>
+      <button class="nav-btn" onclick="switchTab('grade6', this)">📗 6 класс (2 б.)</button>
       <button class="nav-btn" onclick="switchTab('vpr', this)">🎯 ВПР 6 класс</button>
       <button class="nav-btn" onclick="switchTab('rating', this)">🏆 Рейтинг</button>
     </nav>
 
     <div class="mobile-topic-picker" id="mobileTopicPicker">
-      <label for="mobileTopicSelect">Выберите тему:</label>
+      <label for="mobileTopicSelect">Выберите раздел и тему:</label>
       <select id="mobileTopicSelect" class="mobile-select" onchange="onMobileTopicChange(this.value)"></select>
     </div>
 
@@ -726,26 +735,27 @@
 
       <main class="workspace" id="singleTaskWorkspace">
         <div id="vprModeSwitch" class="vpr-mode-bar" style="display:none;">
-          <button class="btn btn-primary" id="btnVprTrain" style="padding:8px 14px; font-size:13px;" onclick="setVprMode('train')">Тренировка по темам</button>
+          <button class="btn btn-primary" id="btnVprTrain" style="padding:8px 14px; font-size:13px;" onclick="setVprMode('train')">Тренировка по заданиям</button>
           <button class="btn btn-secondary" id="btnVprExam" style="padding:8px 14px; font-size:13px;" onclick="setVprMode('exam')">📝 Сгенерировать вариант ВПР</button>
         </div>
 
         <details class="theory-box" id="theoryDetails">
-          <summary>📖 Подробная теория и правило из учебника</summary>
+          <summary>📖 Теория и правило по рабочей программе</summary>
           <div class="theory-content" id="theoryText"></div>
         </details>
 
         <div class="task-box">
-          <div class="task-badge" id="taskBadge">Тема</div>
+          <div class="task-meta">
+            <span class="task-badge" id="taskBadge">Раздел программы</span>
+            <span class="points-pill" id="taskPointsBadge">+1 балл</span>
+          </div>
           <div class="task-instruction" id="taskInstruction">Вычислите:</div>
           <div class="task-expression" id="taskExpression"></div>
         </div>
 
         <div class="input-area" id="inputArea">
-          <!-- Обычное текстовое/числовое поле -->
           <input type="text" id="textAnswerInput" class="answer-input" placeholder="Введите ответ" autocomplete="off">
 
-          <!-- Трехпольный ввод для обыкновенных дробей и смешанных чисел -->
           <div id="fracInputGroup" style="display:none; flex-direction:column; align-items:center; gap:6px;">
             <div class="frac-input-wrapper">
               <input type="number" id="inWhole" class="frac-whole-input" placeholder="Цел.">
@@ -767,12 +777,11 @@
         <div id="feedbackBox" class="feedback"></div>
       </main>
 
-      <!-- Блок генерации целого варианта ВПР -->
       <section class="workspace" id="vprExamWorkspace" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div>
             <h2 style="font-size:18px;">📝 Пробный вариант ВПР (6 класс)</h2>
-            <p style="font-size:13px; color:var(--text-muted);">Решите все задания варианта и нажмите «Завершить и проверить».</p>
+            <p style="font-size:13px; color:var(--text-muted);">Решите все 7 заданий варианта и нажмите «Завершить и проверить».</p>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-secondary" style="padding:8px 12px; font-size:13px;" onclick="setVprMode('train')">← К тренировке</button>
@@ -789,7 +798,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
         <div>
           <h2 style="font-size:18px;">🏆 Таблица лидеров</h2>
-          <p style="font-size:12.5px; color:var(--text-muted);">Баллы начисляются за каждый верно решенный пример.</p>
+          <p style="font-size:12.5px; color:var(--text-muted);">5 класс — 1 балл за задачу • 6 класс и ВПР — 2 балла за задачу.</p>
         </div>
         <button class="btn btn-secondary" style="padding:8px 14px;" onclick="loadLeaderboard()">🔄 Обновить</button>
       </div>
@@ -812,31 +821,24 @@
     </section>
   </div>
 
-  <!-- Окно ввода имени/ника -->
   <div class="modal-backdrop" id="profileModal">
     <div class="modal-card">
       <h3>Представься для рейтинга</h3>
-      <p>Имя сохранится в кэше браузера, чтобы копить баллы.</p>
+      <p>Имя сохранится в памяти твоего телефона или компьютера, чтобы копить баллы.</p>
       <input type="text" id="inputNick" class="field" maxlength="24" placeholder="Имя или ник (например: Артём К.)">
       <select id="inputGrade" class="field">
-        <option value="5А">5 «А» класс</option>
-        <option value="5Б">5 «Б» класс</option>
-        <option value="5В">5 «В» класс</option>
-        <option value="5Г">5 «Г» класс</option>
-        <option value="5Д">5 «Д» класс</option>
         <option value="6А">6 «А» класс</option>
         <option value="6Б">6 «Б» класс</option>
         <option value="6В">6 «В» класс</option>
-        <option value="6Г">6 «Г» класс</option>
-        <option value="6Д">6 «Д» класс</option>
+        <option value="5 класс">5 класс</option>
       </select>
       <button class="btn btn-primary" style="width:100%;" onclick="saveProfile()">Сохранить и начать</button>
     </div>
   </div>
 
   <script>
-    // ВСТАВЬТЕ СЮДА ССЫЛКУ НА ВАШ ОПУБЛИКОВАННЫЙ GOOGLE APPS SCRIPT (заканчивается на /exec)
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyKTsO-YS3DshE1VEAO1ehLyw-JIu_uIUjlNNnmtBi9lE4IN3OVvMsZ02IT_TrGayCu/exec";
+    // ВСТАВЬТЕ СЮДА ССЫЛКУ НА ВАШ ОПУБЛИКОВАННЫЙ GOOGLE APPS SCRIPT
+    const GOOGLE_SCRIPT_URL = "";
 
     const storage = {
       get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
@@ -855,16 +857,12 @@
     const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
     const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-    // HTML-генераторы для настоящих двухэтажных дробей
     function F(n, d) {
       return `<span class="frac"><span class="frac-top">${n}</span><span class="frac-bot">${d}</span></span>`;
     }
     function M(w, n, d) {
       if (w === 0) return F(n, d);
-      return `<span class="mixed"><span class="mixed-whole">${w}</span>${F(n, d)}</span>`;
-    }
-    function formatFracHTML(n, d) {
-      if (d === 1) return `<b>${n}</b>`;
+      return `<span class="mixed"><span class="mixed-whole">${w}</span>${F(n, d)}</span>`; } function formatFracHTML(n, d) { if (d === 1) return `<b>${n}</b>`;
       const sign = n < 0 ? '−' : '';
       n = Math.abs(n);
       if (n > d) {
@@ -875,92 +873,91 @@
       return `${sign}${F(n, d)}`;
     }
 
+    // СТРУКТУРА РАЗДЕЛОВ СТРОГО ПО РАБОЧЕЙ ПРОГРАММЕ (5 КЛАСС — 1 БАЛЛ, 6 КЛАСС — 2 БАЛЛА)
     const TOPICS = {
       grade5: [
         {
-          id: 'g5_nat',
-          tag: 'Натуральные числа',
+          id: 'g5_nat_round',
+          tag: 'Натуральные числа и нуль',
           title: 'Округление натуральных чисел',
           inputType: 'number',
+          points: 1,
           theory: `<p><b>Правило округления:</b> подчеркните цифру разряда, до которого нужно округлить число. Посмотрите на следующую за ней цифру справа:</p>
-                   <p>• Если это <b>0, 1, 2, 3 или 4</b> — подчеркнутую цифру оставляем без изменений, а все цифры после нее заменяем нулями.<br>
+                   <p>• Если это <b>0, 1, 2, 3 или 4</b> — подчеркнутую цифру не меняем, а цифры после нее заменяем нулями.<br>
                    • Если это <b>5, 6, 7, 8 или 9</b> — подчеркнутую цифру увеличиваем на 1, а цифры справа заменяем нулями.</p>
-                   <div class="theory-example"><b>Пример:</b> Округлить 4 672 до сотен → 4 <u>6</u>72 ≈ 4 700 (так как после 6 стоит 7).</div>`,
+                   <div class="theory-example"><b>Пример:</b> Округлить 4 672 до сотен → 4 <u>6</u>72 ≈ 4 700.</div>`,
           gen() {
             const num = rand(1240, 9870);
             const res = Math.round(num / 100) * 100;
             return {
-              instruction: 'Округлите число до сотен:',
-              expr: `${num}`,
-              ansVal: res, pts: 1,
-              sol: `В числе ${num} в разряде десятков стоит цифра ${Math.floor((num % 100) / 10)}. Округляем до сотен: <b>${res}</b>.`
+              instruction: 'Округлите натуральное число до сотен:',
+              expr: `${num}`, ansVal: res, sol: `В числе ${num} в разряде десятков стоит цифра ${Math.floor((num \% 100) / 10)}. Округляем до сотен: <b>${res}</b>.`
             };
           }
         },
         {
-          id: 'g5_eq',
-          tag: 'Уравнения',
-          title: 'Решение уравнений (компоненты действий)',
+          id: 'g5_nat_pow',
+          tag: 'Натуральные числа и нуль',
+          title: 'Степень с натуральным показателем и порядок действий',
           inputType: 'number',
-          theory: `<p><b>Правила нахождения неизвестного компонента:</b></p>
-                   <p>• Чтобы найти неизвестное <b>слагаемое</b>, надо из суммы вычесть известное слагаемое.<br>
-                   • Чтобы найти неизвестное <b>уменьшаемое</b>, надо к разности прибавить вычитаемое.<br>
-                   • Чтобы найти неизвестное <b>вычитаемое</b>, надо из уменьшаемого вычесть разность.</p>
-                   <div class="theory-example"><b>Пример:</b> 45 − x = 18 → x = 45 − 18 → x = 27.</div>`,
+          points: 1,
+          theory: `<p><b>Степенью числа <i>a</i> с натуральным показателем <i>n</i></b> (<i>n</i> &gt; 1) называют произведение <i>n</i> множителей, каждый из которых равен <i>a</i>: <b>a<sup>2</sup> = a · a</b> (квадрат числа), <b>a<sup>3</sup> = a · a · a</b> (куб числа).</p>
+                   <p>В выражениях со степенями сначала вычисляют значения степеней, затем умножение/деление, и только потом сложение/вычитание.</p>
+                   <div class="theory-example"><b>Пример:</b> 4<sup>2</sup> + 2<sup>3</sup> = 16 + 8 = 24.</div>`,
           gen() {
-            const type = rand(1, 2);
-            if (type === 1) {
-              const x = rand(14, 48);
-              const b = rand(15, 40);
-              return {
-                instruction: 'Решите уравнение (найдите x):',
-                expr: `(x + ${b}) − 12 = ${x + b - 12}`,
-                ansVal: x, pts: 1,
-                sol: `x + ${b} = ${x + b - 12} + 12 = ${x + b}; значит x = ${x + b} − ${b} = <b>${x}</b>.`
-              };
-            } else {
-              const x = rand(12, 35);
-              const a = x + rand(15, 45);
-              return {
-                instruction: 'Решите уравнение (найдите x):',
-                expr: `${a} − x = ${a - x}`,
-                ansVal: x, pts: 1,
-                sol: `Неизвестно вычитаемое: x = ${a} − ${a - x} = <b>${x}</b>.`
-              };
-            }
+            const a = rand(3, 9);
+            const b = rand(2, 5);
+            const k = rand(2, 6);
+            const ans = a * a + k * (b * b * b);
+            return {
+              instruction: 'Вычислите значение числового выражения:',
+              expr: `${a}<sup>2</sup> + ${k} ·${b}<sup>3</sup>`,
+              ansVal: ans,
+              sol: `${a}<sup>2</sup> =${a * a}, &nbsp; ${b}<sup>3</sup> =${b * b * b}. Далее: ${a * a} +${k} · ${b * b * b} =${a * a} + ${k * b * b * b} = <b>${ans}</b>.`
+            };
           }
         },
         {
-          id: 'g5_mixed',
-          tag: 'Обыкновенные дроби',
-          title: 'Перевод неправильной дроби в смешанное число',
+          id: 'g5_nat_eq',
+          tag: 'Натуральные числа и нуль',
+          title: 'Нахождение неизвестного компонента действий',
+          inputType: 'number',
+          points: 1,
+          theory: `<p>• Чтобы найти неизвестное <b>слагаемое</b>, надо из суммы вычесть известное слагаемое.<br>
+                   • Чтобы найти неизвестное <b>уменьшаемое</b>, надо к разности прибавить вычитаемое.<br>
+                   • Чтобы найти неизвестное <b>вычитаемое</b>, надо из уменьшаемого вычесть разность.</p>`,
+          gen() {
+            const x = rand(14, 48);
+            const b = rand(15, 40);
+            const c = rand(8, 20);
+            return {
+              instruction: 'Найдите неизвестный компонент (решите уравнение):',
+              expr: `(x + ${b}) −${c} = ${x + b - c}`, ansVal: x, sol: `x + ${b} = ${x + b - c} +${c} = ${x + b}; значит x = ${x + b} − ${b} = <b>${x}</b>.`
+            };
+          }
+        },
+        {
+          id: 'g5_frac_mixed',
+          tag: 'Дроби (5 класс)',
+          title: 'Смешанные дроби: выделение целой части',
           inputType: 'fraction',
-          theory: `<p><b>Чтобы из неправильной дроби выделить целую часть:</b></p>
+          points: 1,
+          theory: `<p><b>Чтобы выделить целую часть из неправильной дроби:</b></p>
                    <p>1. Разделите с остатком числитель на знаменатель.<br>
                    2. Неполное частное запишите в <b>целую часть</b>.<br>
-                   3. Остаток (если он есть) запишите в <b>числитель</b>, а <b>знаменатель</b> оставьте прежним.</p>
-                   <div class="theory-example"><b>Пример:</b> ${F(17, 5)} = 3 (ост. 2) = ${M(3, 2, 5)}.</div>`,
-          gen() {
-            const d = rand(3, 9);
-            const w = rand(2, 6);
-            const r = rand(1, d - 1);
-            const top = w * d + r;
-            return {
-              instruction: 'Выделите целую часть из неправильной дроби:',
-              expr: F(top, d),
-              ansNum: top, ansDen: d, ansVal: top / d, pts: 1,
-              sol: `Делим ${top} на ${d}: получаем ${w} целых и остаток ${r}. Ответ: ${M(w, r, d)}.`
+                   3. Остаток запишите в <b>числитель</b>, а <b>знаменатель</b> оставьте прежним.</p>
+                   <div class="theory-example"><b>Пример:</b> ${F(17, 5)} = 3 (ост. 2) = ${M(3, 2, 5)}.</div>`, gen() { const d = rand(3, 9); const w = rand(2, 6); const r = rand(1, d - 1); const top = w * d + r; return { instruction: 'Выделите целую часть из неправильной дроби:', expr: F(top, d), ansNum: top, ansDen: d, ansVal: top / d, sol: `Делим ${top} на ${d}: получаем ${w} целых и остаток ${r}. Ответ: ${M(w, r, d)}.`
             };
           }
         },
         {
-          id: 'g5_add_sub',
-          tag: 'Обыкновенные дроби',
-          title: 'Сложение и вычитание смешанных чисел',
+          id: 'g5_frac_add_sub',
+          tag: 'Дроби (5 класс)',
+          title: 'Сложение и вычитание смешанных дробей',
           inputType: 'fraction',
-          theory: `<p><b>Вычитание смешанных чисел с переходом через единицу:</b></p>
-                   <p>Если дробная часть уменьшаемого меньше дробной части вычитаемого, нужно «занять» единицу у целой части и представить ее в виде дроби со знаменателем, равным знаменателю дробной части.</p>
-                   <div class="theory-example"><b>Пример:</b> ${M(4, 2, 7)} − ${M(1, 5, 7)} = ${M(3, 9, 7)} − ${M(1, 5, 7)} = ${M(2, 4, 7)}.</div>`,
+          points: 1,
+          theory: `<p>Если дробная часть уменьшаемого меньше дробной части вычитаемого, нужно «занять» единицу у целой части и представить ее в виде дроби со знаменателем, равным знаменателю дробной части.</p>
+                   <div class="theory-example"><b>Пример:</b> ${M(4, 2, 7)} − ${M(1, 5, 7)} =${M(3, 9, 7)} − ${M(1, 5, 7)} =${M(2, 4, 7)}.</div>`,
           gen() {
             const d = rand(5, 11);
             const w1 = rand(4, 8);
@@ -971,17 +968,18 @@
             const g = gcd(resNum, d);
             return {
               instruction: 'Вычислите значение выражения:',
-              expr: `<span class="math-expr">${M(w1, n1, d)} − ${M(w2, n2, d)}</span>`,
-              ansNum: resNum / g, ansDen: d / g, ansVal: resNum / d, pts: 1,
+              expr: `<span class="math-expr">${M(w1, n1, d)} −${M(w2, n2, d)}</span>`,
+              ansNum: resNum / g, ansDen: d / g, ansVal: resNum / d,
               sol: `Занимаем 1 у целой части ${w1}: получаем ${M(w1 - 1, n1 + d, d)}. Вычитаем ${M(w2, n2, d)} и сокращаем при необходимости: ${formatFracHTML(resNum / g, d / g)}.`
             };
           }
         },
         {
           id: 'g5_dec',
-          tag: 'Десятичные дроби',
-          title: 'Действия с десятичными дробями',
+          tag: 'Дроби (5 класс)',
+          title: 'Арифметические действия с десятичными дробями',
           inputType: 'number',
+          points: 1,
           theory: `<p><b>Умножение десятичных дробей:</b> выполните умножение, не обращая внимания на запятые, а затем в полученном произведении отделите запятой справа столько цифр, сколько их стоит после запятой в обоих множителях вместе.</p>
                    <div class="theory-example"><b>Пример:</b> 1,4 · 0,3 → 14 · 3 = 42 → отделяем 2 знака → 0,42.</div>`,
           gen() {
@@ -989,40 +987,63 @@
             const b = rand(2, 9) / 10;
             const res = Math.round(a * b * 100) / 100;
             return {
-              instruction: 'Вычислите произведение:',
-              expr: `${String(a).replace('.', ',')} · ${String(b).replace('.', ',')}`,
-              ansVal: res, pts: 1,
-              sol: `Умножаем ${a * 10} · ${b * 10} = ${Math.round(res * 100)}. Отделяем 2 знака запятой справа: <b>${String(res).replace('.', ',')}</b>.`
+              instruction: 'Вычислите произведение десятичных дробей:',
+              expr: `${String(a).replace('.', ',')} ·${String(b).replace('.', ',')}`,
+              ansVal: res,
+              sol: `Умножаем ${a * 10} ·${b * 10} = ${Math.round(res * 100)}. Отделяем 2 знака запятой справа: <b>${String(res).replace('.', ',')}</b>.`
             };
           }
         },
         {
-          id: 'g5_percent',
-          tag: 'Проценты',
-          title: 'Нахождение процента от числа',
+          id: 'g5_tasks',
+          tag: 'Решение текстовых задач',
+          title: 'Задачи на движение и основные задачи на дроби',
           inputType: 'number',
-          theory: `<p><b>Процент</b> — это сотая часть числа (1% = 0,01).</p>
-                   <p>Чтобы найти процент от числа, нужно перевести проценты в десятичную дробь (разделить на 100) и умножить данное число на эту дробь.</p>
-                   <div class="theory-example"><b>Пример:</b> 20% от 350 → 350 · 0,20 = 70.</div>`,
+          points: 1,
+          theory: `<p>• Чтобы найти <b>часть (дробь) от целого числа</b>, нужно это число разделить на знаменатель дроби и умножить на ее числитель.</p>
+                   <p>• Формула пути: <b>S = v · t</b> (расстояние равно скорости, умноженной на время).</p>`,
           gen() {
-            const base = rand(2, 12) * 50;
-            const p = [10, 20, 25, 30, 40][rand(0, 4)];
-            const ans = base * p / 100;
+            const den = rand(4, 9);
+            const num = rand(2, den - 1);
+            const total = den * rand(6, 15);
+            const ans = (total / den) * num;
             return {
-              instruction: `Найдите ${p}% от числа:`,
-              expr: `${base}`,
-              ansVal: ans, pts: 1,
-              sol: `${p}% = ${p / 100}. Умножаем: ${base} · ${String(p / 100).replace('.', ',')} = <b>${ans}</b>.`
+              instruction: 'Решите текстовую задачу:',
+              expr: `<span class="word-problem">Длина маршрута составляет ${total} км. Туристы прошли ${F(num, den)} всего маршрута. Сколько километров прошли туристы?</span>`,
+              ansVal: ans,
+              sol: `Находим ${F(num, den)} от ${total}: ${total} :${den} · ${num} = <b>${ans}</b> км.`
+            };
+          }
+        },
+        {
+          id: 'g5_geom',
+          tag: 'Наглядная геометрия',
+          title: 'Площадь прямоугольника и объём параллелепипеда',
+          inputType: 'number',
+          points: 1,
+          theory: `<p>• <b>Площадь прямоугольника:</b> S = a · b.</p>
+                   <p>• <b>Объём прямоугольного параллелепипеда:</b> V = a · b · c (произведение длины, ширины и высоты). Объём куба: V = a<sup>3</sup>.</p>`,
+          gen() {
+            const a = rand(3, 8);
+            const b = rand(2, 6);
+            const c = rand(2, 5);
+            const vol = a * b * c;
+            return {
+              instruction: 'Решите геометрическую задачу:',
+              expr: `<span class="word-problem">Измерения прямоугольного параллелепипеда равны ${a} см, ${b} см и ${c} см. Найдите его объём (в см<sup>3</sup>).</span>`,
+              ansVal: vol,
+              sol: `V = a · b · c = ${a} ·${b} · ${c} = <b>${vol}</b> см<sup>3</sup>.`
             };
           }
         }
       ],
       grade6: [
         {
-          id: 'g6_div',
-          tag: 'Делимость чисел',
-          title: 'НОД и НОК натуральных чисел',
+          id: 'g6_nat_nod_nok',
+          tag: 'Натуральные числа (6 класс)',
+          title: 'Наибольший общий делитель и наименьшее общее кратное',
           inputType: 'number',
+          points: 2,
           theory: `<p><b>Наибольший общий делитель (НОД)</b> — наибольшее натуральное число, на которое делятся без остатка оба числа.</p>
                    <p><b>Наименьшее общее кратное (НОК)</b> — наименьшее натуральное число, которое делится без остатка на каждое из данных чисел.</p>
                    <div class="theory-example"><b>Пример:</b> НОК(6; 8) = 24, так как 24 делится и на 6, и на 8.</div>`,
@@ -1032,42 +1053,34 @@
             const ans = lcm(a, b);
             return {
               instruction: 'Найдите наименьшее общее кратное:',
-              expr: `НОК(${a}; ${b})`,
-              ansVal: ans, pts: 1,
-              sol: `Кратны большему числу ${b}: ${b}, ${b * 2}, ${b * 3}... Наименьшее, делящееся на ${a}, равно <b>${ans}</b>.`
+              expr: `НОК(${a};${b})`,
+              ansVal: ans,
+              sol: `Кратны большему числу ${b}:${b}, ${b * 2},${b * 3}... Наименьшее, делящееся на ${a}, равно <b>${ans}</b>.`
             };
           }
         },
         {
-          id: 'g6_reduce',
-          tag: 'Основное свойство дроби',
-          title: 'Сокращение обыкновенных дробей',
+          id: 'g6_frac_reduce',
+          tag: 'Дроби (6 класс)',
+          title: 'Основное свойство дроби и сокращение дробей',
           inputType: 'fraction',
+          points: 2,
           theory: `<p><b>Основное свойство дроби:</b> если числитель и знаменатель дроби умножить или разделить на одно и то же натуральное число, то получится равная ей дробь.</p>
-                   <p>Деление числителя и знаменателя на их общий делитель (отличный от 1) называют <b>сокращением дроби</b>. Дробь сокращают до тех пор, пока она не станет несократимой.</p>
-                   <div class="theory-example"><b>Пример:</b> ${F(18, 24)} = ${F('18 : 6', '24 : 6')} = ${F(3, 4)}.</div>`,
-          gen() {
-            const k = rand(3, 9);
-            let a = rand(2, 7), b = rand(a + 1, 11);
-            while (gcd(a, b) !== 1) b++;
-            return {
-              instruction: 'Сократите дробь до несократимого вида:',
-              expr: F(a * k, b * k),
-              ansNum: a, ansDen: b, ansVal: a / b, pts: 1,
-              sol: `Находим НОД(${a * k}; ${b * k}) = ${k}. Делим числитель и знаменатель на ${k}, получаем ${F(a, b)}.`
+                   <p>Деление числителя и знаменателя на их общий делитель (отличный от 1) называют <b>сокращением дроби</b>.</p>
+                   <div class="theory-example"><b>Пример:</b> ${F(18, 24)} =${F('18 : 6', '24 : 6')} = ${F(3, 4)}.</div>`, gen() { const k = rand(3, 9); let a = rand(2, 7), b = rand(a + 1, 11); while (gcd(a, b) !== 1) b++; return { instruction: 'Сократите дробь до несократимого вида:', expr: F(a * k, b * k), ansNum: a, ansDen: b, ansVal: a / b, sol: `Находим НОД(${a * k}; ${b * k}) =${k}. Делим числитель и знаменатель на ${k}, получаем ${F(a, b)}.`
             };
           }
         },
         {
-          id: 'g6_diff_den',
-          tag: 'Сложение и вычитание',
-          title: 'Сложение и вычитание с разными знаменателями',
+          id: 'g6_frac_actions',
+          tag: 'Дроби (6 класс)',
+          title: 'Сложение и вычитание дробей с разными знаменателями',
           inputType: 'fraction',
-          theory: `<p><b>Алгоритм сложения (вычитания) дробей с разными знаменателями:</b></p>
-                   <p>1. Найдите наименьший общий знаменатель (НОК знаменателей).<br>
-                   2. Найдите дополнительные множители для каждой дроби (разделите НОК на каждый знаменатель).<br>
+          points: 2,
+          theory: `<p>1. Найдите наименьший общий знаменатель (НОК знаменателей).<br>
+                   2. Найдите дополнительные множители для каждой дроби.<br>
                    3. Умножьте числители на дополнительные множители, сложите (вычтите) их и сократите результат.</p>
-                   <div class="theory-example"><b>Пример:</b> ${F(1, 4)} + ${F(1, 6)} = ${F(3, 12)} + ${F(2, 12)} = ${F(5, 12)}.</div>`,
+                   <div class="theory-example"><b>Пример:</b> ${F(1, 4)} + ${F(1, 6)} =${F(3, 12)} + ${F(2, 12)} =${F(5, 12)}.</div>`,
           gen() {
             const pairs = [[4, 6], [6, 9], [8, 12], [5, 10], [6, 8], [9, 12], [4, 10]];
             const [d1, d2] = pairs[rand(0, pairs.length - 1)];
@@ -1079,483 +1092,27 @@
             const g = gcd(top, common);
             return {
               instruction: 'Вычислите сумму дробей:',
-              expr: `<span class="math-expr">${F(n1, d1)} + ${F(n2, d2)}</span>`,
-              ansNum: top / g, ansDen: common / g, ansVal: top / common, pts: 1,
-              sol: `НОК(${d1}; ${d2}) = ${common}. Дополнительные множители: ${m1} и ${m2}. Получаем ${F(n1 * m1, common)} + ${F(n2 * m2, common)} = ${formatFracHTML(top / g, common / g)}.`
+              expr: `<span class="math-expr">${F(n1, d1)} +${F(n2, d2)}</span>`,
+              ansNum: top / g, ansDen: common / g, ansVal: top / common,
+              sol: `НОК(${d1};${d2}) = ${common}. Дополнительные множители: ${m1} и ${m2}. Получаем ${F(n1 * m1, common)} + ${F(n2 * m2, common)} =${formatFracHTML(top / g, common / g)}.`
             };
           }
         },
         {
-          id: 'g6_mul',
-          tag: 'Умножение и деление',
-          title: 'Умножение обыкновенных дробей',
+          id: 'g6_frac_mul_div',
+          tag: 'Дроби (6 класс)',
+          title: 'Умножение и деление обыкновенных дробей',
           inputType: 'fraction',
-          theory: `<p><b>Чтобы умножить дробь на дробь</b>, надо перемножить отдельно их числители и отдельно знаменатели, и первое произведение записать числителем, а второе — знаменателем (удобно сокращать до умножения!).</p>
-                   <p>При умножении смешанных чисел их предварительно переводят в неправильные дроби.</p>
-                   <div class="theory-example"><b>Пример:</b> ${F(3, 8)} · ${F(4, 9)} = ${F('3 · 4', '8 · 9')} = ${F(1, 6)}.</div>`,
-          gen() {
-            const a = rand(2, 7), b = rand(3, 9), c = rand(2, 7), d = rand(3, 9);
-            const top = a * c, bot = b * d;
-            const g = gcd(top, bot);
-            return {
-              instruction: 'Вычислите произведение дробей:',
-              expr: `<span class="math-expr">${F(a, b)} · ${F(c, d)}</span>`,
-              ansNum: top / g, ansDen: bot / g, ansVal: top / bot, pts: 1,
-              sol: `Перемножаем числители и знаменатели: ${F(`${a} · ${c}`, `${b} · ${d}`)} = ${F(top, bot)} = ${formatFracHTML(top / g, bot / g)}.`
-            };
-          }
-        },
-        {
-          id: 'g6_div_frac',
-          tag: 'Умножение и деление',
-          title: 'Деление обыкновенных дробей',
-          inputType: 'fraction',
-          theory: `<p><b>Правило деления дробей:</b> чтобы разделить одну дробь на другую, надо делимое умножить на число, обратное делителю (то есть «перевернуть» вторую дробь и заменить деление умножением).</p>
-                   <div class="theory-example"><b>Пример:</b> ${F(2, 5)} : ${F(3, 10)} = ${F(2, 5)} · ${F(10, 3)} = ${F(4, 3)} = ${M(1, 1, 3)}.</div>`,
+          points: 2,
+          theory: `<p>• <b>Умножение:</b> перемножаем отдельно числители и отдельно знаменатели (удобно сократить до умножения).<br>
+                   • <b>Деление:</b> чтобы разделить одну дробь на другую, надо делимое умножить на число, обратное делителю.</p>
+                   <div class="theory-example"><b>Пример:</b> ${F(2, 5)} :${F(3, 10)} = ${F(2, 5)} ·${F(10, 3)} = ${F(4, 3)} =${M(1, 1, 3)}.</div>`,
           gen() {
             const a = rand(2, 7), b = rand(3, 9), c = rand(2, 7), d = rand(3, 9);
             const top = a * d, bot = b * c;
             const g = gcd(top, bot);
             return {
               instruction: 'Вычислите частное дробей:',
-              expr: `<span class="math-expr">${F(a, b)} : ${F(c, d)}</span>`,
-              ansNum: top / g, ansDen: bot / g, ansVal: top / bot, pts: 1,
-              sol: `Заменяем деление умножением на обратную дробь: ${F(a, b)} · ${F(d, c)} = ${F(top, bot)} = ${formatFracHTML(top / g, bot / g)}.`
-            };
-          }
-        },
-        {
-          id: 'g6_prop',
-          tag: 'Отношения и пропорции',
-          title: 'Основное свойство пропорции',
-          inputType: 'number',
-          theory: `<p><b>Пропорция</b> — это равенство двух отношений: ${F('a', 'b')} = ${F('c', 'd')}.</p>
-                   <p><b>Основное свойство пропорции:</b> в верной пропорции произведение крайних членов равно произведению средних: <b>a · d = b · c</b>.</p>
-                   <div class="theory-example"><b>Пример:</b> ${F(3, 4)} = ${F('x', 20)} → x = (3 · 20) : 4 = 15.</div>`,
-          gen() {
-            const k = rand(2, 6);
-            const a = rand(2, 8);
-            const b = rand(2, 9);
-            return {
-              instruction: 'Найдите неизвестный член пропорции (x):',
-              expr: `<span class="math-expr">${F(a, b)} = ${F('x', b * k)}</span>`,
-              ansVal: a * k, pts: 1,
-              sol: `По основному свойству пропорции: x = (${a} · ${b * k}) : ${b} = <b>${a * k}</b>.`
-            };
-          }
-        },
-        {
-          id: 'g6_rat',
-          tag: 'Рациональные числа',
-          title: 'Сложение и вычитание отрицательных чисел',
-          inputType: 'number',
-          theory: `<p>• <b>Чтобы сложить два отрицательных числа</b>, надо сложить их модули и поставить перед результатом знак «−».</p>
-                   <p>• <b>Чтобы сложить два числа с разными знаками</b>, надо из большего модуля слагаемых вычесть меньший и поставить перед полученным числом знак того слагаемого, модуль которого больше.</p>
-                   <div class="theory-example"><b>Пример:</b> −14 + 9 = −(14 − 9) = −5; &nbsp; −7 − 8 = −15.</div>`,
-          gen() {
-            const a = -rand(5, 19);
-            const b = rand(4, 24);
-            const res = a + b;
-            return {
-              instruction: 'Вычислите значение выражения:',
-              expr: `${a} + ${b}`,
-              ansVal: res, pts: 1,
-              sol: `Сравниваем модули чисел ${a} и ${b}: вычитаем из большего модуля меньший и ставим знак числа с большим модулем. Ответ: <b>${res}</b>.`
-            };
-          }
-        }
-      ],
-      vpr: [
-        {
-          id: 'vpr_1',
-          tag: 'Задание №1–2 ФИОКО',
-          title: 'Действия со смешанными числами и дробями',
-          inputType: 'fraction',
-          theory: `<p>В заданиях №1 и №2 ВПР проверяется порядок действий с обыкновенными и десятичными дробями. Сначала выполните действие в скобках, затем умножение или деление.</p>`,
-          gen() {
-            const a = rand(2, 4), b = rand(1, 3), d = 4, c = rand(2, 6);
-            const top = (a * d + b) * c;
-            const g = gcd(top, d);
-            return {
-              instruction: 'Найдите значение выражения:',
-              expr: `<span class="math-expr">(${M(a, b, d)}) · ${c}</span>`,
-              ansNum: top / g, ansDen: d / g, ansVal: top / d, pts: 2,
-              sol: `Переводим смешанное число в неправильную дробь: ${F(a * d + b, d)} · ${c} = ${formatFracHTML(top / g, d / g)}.`
-            };
-          }
-        },
-        {
-          id: 'vpr_part',
-          tag: 'Задание №3 ФИОКО',
-          title: 'Нахождение числа по его части',
-          inputType: 'number',
-          theory: `<p>Если величину уменьшили на ${F('m', 'n')} этой величины, то осталось 1 − ${F('m', 'n')} = ${F('n − m', 'n')}. Чтобы найти исходное число, разделите полученное значение на оставшуюся дробь.</p>`,
-          gen() {
-            const den = rand(4, 9);
-            const num = rand(2, den - 1);
-            const partVal = num * rand(3, 8);
-            const whole = (partVal / num) * den;
-            return {
-              instruction: 'Решите текстовую задачу:',
-              expr: `<span style="font-size:16px; font-weight:500;">Задуманное число уменьшили на ${F(den - num, den)} этого числа, и получилось ${partVal}. Какое число задумали?</span>`,
-              ansVal: whole, pts: 2,
-              sol: `После уменьшения осталось ${F(num, den)} числа, что равно ${partVal}. Все число: ${partVal} : ${num} · ${den} = <b>${whole}</b>.`
-            };
-          }
-        },
-        {
-          id: 'vpr_percent',
-          tag: 'Задание №5 ФИОКО',
-          title: 'Задачи на проценты и изменение цены',
-          inputType: 'number',
-          theory: `<p>При уценке товара на <i>p</i>% его новая стоимость составляет (100 − <i>p</i>)% от первоначальной.</p>`,
-          gen() {
-            const price = rand(4, 15) * 100;
-            const disc = [10, 15, 20, 25, 30][rand(0, 4)];
-            const finalPrice = price * (100 - disc) / 100;
-            return {
-              instruction: 'Решите задачу (в ответе укажите только число):',
-              expr: `<span style="font-size:16px; font-weight:500;">Товар стоил ${price} руб. Его уценили на ${disc}%. Сколько рублей теперь стоит товар?</span>`,
-              ansVal: finalPrice, pts: 2,
-              sol: `Размер скидки: ${price} · ${disc / 100} = ${price * disc / 100} руб. Новая цена: ${price} − ${price * disc / 100} = <b>${finalPrice}</b> руб.`
-            };
-          }
-        }
-      ]
-    };
-
-    function updateHeaderUI() {
-      document.getElementById('displayUserName').textContent = user ? user.nick : 'Имя';
-      document.getElementById('displayUserScore').textContent = `${localScore} б.`;
-    }
-
-    function openProfileModal() {
-      if (user) {
-        document.getElementById('inputNick').value = user.nick;
-        document.getElementById('inputGrade').value = user.grade;
-      }
-      document.getElementById('profileModal').classList.add('open');
-    }
-
-    function saveProfile() {
-      const nick = document.getElementById('inputNick').value.trim();
-      const grade = document.getElementById('inputGrade').value;
-      if (!nick) return alert('Пожалуйста, введи свое имя или ник!');
-      if (!grade) return alert('Пожалуйста, выбери свой класс!');
-      user = { nick, grade };
-      storage.set('mattrek_user', JSON.stringify(user));
-      
-      document.getElementById('profileModal').classList.remove('open');
-      updateHeaderUI();
-    }
-
-    function switchTab(tab, btnEl) {
-      currentTab = tab;
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
-
-      const isMobile = window.innerWidth <= 820;
-
-      if (tab === 'rating') {
-        document.getElementById('trainerLayout').style.display = 'none';
-        document.getElementById('mobileTopicPicker').style.display = 'none';
-        document.getElementById('ratingWorkspace').style.display = 'block';
-        loadLeaderboard();
-        return;
-      }
-
-      document.getElementById('trainerLayout').style.display = isMobile ? 'block' : 'grid';
-      document.getElementById('mobileTopicPicker').style.display = isMobile ? 'block' : 'none';
-      document.getElementById('ratingWorkspace').style.display = 'none';
-      document.getElementById('vprModeSwitch').style.display = tab === 'vpr' ? 'flex' : 'none';
-      setVprMode('train');
-      renderNavigation();
-    }
-
-    function setVprMode(mode) {
-      if (mode === 'exam') {
-        document.getElementById('singleTaskWorkspace').style.display = 'none';
-        document.getElementById('vprExamWorkspace').style.display = 'block';
-        generateVprVariant();
-      } else {
-        document.getElementById('singleTaskWorkspace').style.display = 'block';
-        document.getElementById('vprExamWorkspace').style.display = 'none';
-      }
-    }
-
-    function renderNavigation() {
-      const list = TOPICS[currentTab] || [];
-      const sidebar = document.getElementById('topicsSidebar');
-      const mobileSelect = document.getElementById('mobileTopicSelect');
-
-      sidebar.innerHTML = '<div class="sidebar-header">Темы раздела</div>';
-      mobileSelect.innerHTML = '';
-
-      list.forEach((t, idx) => {
-        const item = document.createElement('div');
-        item.className = 'topic-item' + (idx === 0 ? ' selected' : '');
-        item.dataset.id = t.id;
-        item.innerHTML = `<span class="topic-tag">${t.tag}</span><div class="topic-title">${t.title}</div>`;
-        item.onclick = () => {
-          setVprMode('train');
-          document.querySelectorAll('.topic-item').forEach(c => c.classList.remove('selected'));
-          item.classList.add('selected');
-          mobileSelect.value = t.id;
-          selectTopic(t);
-        };
-        sidebar.appendChild(item);
-
-        const opt = document.createElement('option');
-        opt.value = t.id;
-        opt.textContent = `${t.title}`;
-        mobileSelect.appendChild(opt);
-      });
-
-      if (list.length > 0) selectTopic(list[0]);
-    }
-
-    function onMobileTopicChange(topicId) {
-      const list = TOPICS[currentTab] || [];
-      const found = list.find(t => t.id === topicId);
-      if (found) {
-        setVprMode('train');
-        document.querySelectorAll('.topic-item').forEach(c => c.classList.toggle('selected', c.dataset.id === topicId));
-        selectTopic(found);
-      }
-    }
-
-    function selectTopic(topic) {
-      currentTopic = topic;
-      document.getElementById('theoryText').innerHTML = topic.theory;
-      document.getElementById('taskBadge').textContent = topic.tag;
-
-      const isFrac = topic.inputType === 'fraction';
-      document.getElementById('textAnswerInput').style.display = isFrac ? 'none' : 'block';
-      document.getElementById('fracInputGroup').style.display = isFrac ? 'flex' : 'none';
-      nextTask();
-    }
-
-    function nextTask() {
-      if (!currentTopic) return;
-      currentTask = currentTopic.gen();
-      taskSolved = false;
-      document.getElementById('taskInstruction').textContent = currentTask.instruction;
-      document.getElementById('taskExpression').innerHTML = currentTask.expr;
-
-      document.getElementById('textAnswerInput').value = '';
-      document.getElementById('inWhole').value = '';
-      document.getElementById('inNum').value = '';
-      document.getElementById('inDen').value = '';
-
-      const fb = document.getElementById('feedbackBox');
-      fb.className = 'feedback';
-      fb.innerHTML = '';
-    }
-
-    function checkAnswer() {
-      const fb = document.getElementById('feedbackBox');
-
-      if (currentTopic.inputType === 'fraction') {
-        const wRaw = document.getElementById('inWhole').value.trim();
-        const nRaw = document.getElementById('inNum').value.trim();
-        const dRaw = document.getElementById('inDen').value.trim();
-
-        if (!wRaw && !nRaw && !dRaw) {
-          fb.className = 'feedback warn';
-          fb.innerHTML = '⚠️ Заполните поля ответа (целую часть, числитель и знаменатель).';
-          return;
-        }
-        if ((nRaw && !dRaw) || (!nRaw && dRaw)) {
-          fb.className = 'feedback warn';
-          fb.innerHTML = '⚠️ У дроби должны быть заполнены и числитель, и знаменатель.';
-          return;
-        }
-
-        const w = wRaw ? parseInt(wRaw, 10) : 0;
-        const n = nRaw ? parseInt(nRaw, 10) : 0;
-        const d = dRaw ? parseInt(dRaw, 10) : 1;
-
-        if (d === 0) {
-          fb.className = 'feedback err';
-          fb.innerHTML = '❌ Знаменатель не может быть равен нулю!';
-          return;
-        }
-
-        const sign = w < 0 ? -1 : 1;
-        const totalNum = sign * (Math.abs(w) * d + Math.abs(n));
-        const userVal = totalNum / d;
-
-        if (Math.abs(userVal - currentTask.ansVal) < 1e-6) {
-          if (n !== 0 && gcd(Math.abs(n), Math.abs(d)) > 1) {
-            fb.className = 'feedback warn';
-            fb.innerHTML = `🟡 Значение верное, но дробную часть ${F(n, d)} можно еще сократить на <b>${gcd(Math.abs(n), Math.abs(d))}</b>!`;
-            return;
-          }
-          if (Math.abs(n) >= Math.abs(d) && d > 1) {
-            fb.className = 'feedback warn';
-            fb.innerHTML = `🟡 Значение верное, но дробная часть ${F(n, d)} неправильная — выделите из нее целую часть!`;
-            return;
-          }
-          markCorrect(fb);
-        } else {
-          fb.className = 'feedback err';
-          fb.innerHTML = `❌ <b>Пока неверно.</b> Попробуйте еще раз или разберите решение:<br>${currentTask.sol}`;
-        }
-      } else {
-        const raw = document.getElementById('textAnswerInput').value.trim().replace(',', '.');
-        if (!raw || isNaN(Number(raw))) {
-          fb.className = 'feedback warn';
-          fb.innerHTML = '⚠️ Введите число в поле ответа.';
-          return;
-        }
-        const userVal = Number(raw);
-        if (Math.abs(userVal - currentTask.ansVal) < 1e-6) {
-          markCorrect(fb);
-        } else {
-          fb.className = 'feedback err';
-          fb.innerHTML = `❌ <b>Пока неверно.</b> Разбор решения:<br>${currentTask.sol}`;
-        }
-      }
-    }
-
-    function markCorrect(fb) {
-      fb.className = 'feedback ok';
-      if (!taskSolved) {
-        taskSolved = true;
-        const pts = currentTask.pts || 1;
-        localScore += pts;
-        storage.set('mattrek_score', String(localScore));
-        updateHeaderUI();
-        sendScoreToSheet(currentTopic.title, pts);
-        fb.innerHTML = `✅ <b>Верно! +${pts} балл(а) в рейтинг.</b><br>${currentTask.sol}`;
-      } else {
-        fb.innerHTML = `✅ <b>Верно!</b> (Баллы за этот пример уже начислены, нажмите «Следующий пример»).`;
-      }
-    }
-
-    // Генерация пробного варианта ВПР (6 класс)
-    function generateVprVariant() {
-      const container = document.getElementById('vprVariantList');
-      const resBox = document.getElementById('vprVariantResult');
-      resBox.className = 'feedback';
-      resBox.innerHTML = '';
-
-      // Собираем 6 задач из разных тем 5-6 класса и ВПР
-      const pool = [
-        TOPICS.vpr[0].gen(),
-        TOPICS.grade6[2].gen(),
-        TOPICS.vpr[1].gen(),
-        TOPICS.grade6[5].gen(),
-        TOPICS.vpr[2].gen(),
-        TOPICS.grade6[6].gen()
-      ];
-      currentVprExam = pool;
-
-      container.innerHTML = pool.map((t, idx) => `
-        <div class="vpr-exam-card">
-          <div class="vpr-exam-header">Задание №${idx + 1}</div>
-          <div style="font-size:13.5px; color:var(--text-muted); margin-bottom:6px;">${t.instruction}</div>
-          <div style="font-size:17px; font-weight:700; margin-bottom:10px;">${t.expr}</div>
-          <input type="text" id="vpr_ans_${idx}" class="field" style="margin-bottom:0; background:#fff;" placeholder="Ваш ответ (например: 5 или 2 1/3)">
-        </div>
-      `).join('');
-    }
-
-    function parseSimpleFracOrNum(str) {
-      str = str.trim().replace(',', '.').replace(/\s+/g, ' ');
-      if (!str) return NaN;
-      const m1 = str.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);
-      if (m1) return (parseInt(m1[1]) < 0 ? -1 : 1) * (Math.abs(parseInt(m1[1])) + parseInt(m1[2]) / parseInt(m1[3]));
-      const m2 = str.match(/^(-?\d+)\/(\d+)$/);
-      if (m2) return parseInt(m2[1]) / parseInt(m2[2]);
-      return Number(str);
-    }
-
-    function gradeVprVariant() {
-      let score = 0;
-      const total = currentVprExam.length;
-      currentVprExam.forEach((t, idx) => {
-        const inp = document.getElementById(`vpr_ans_${idx}`);
-        const val = parseSimpleFracOrNum(inp.value);
-        if (!isNaN(val) && Math.abs(val - t.ansVal) < 1e-6) {
-          score++;
-          inp.style.borderColor = 'var(--success)';
-        } else {
-          inp.style.borderColor = 'var(--error)';
-        }
-      });
-
-      const pct = Math.round((score / total) * 100);
-      const mark = pct >= 85 ? 5 : pct >= 65 ? 4 : pct >= 45 ? 3 : 2;
-      const resBox = document.getElementById('vprVariantResult');
-      resBox.className = mark >= 4 ? 'feedback ok' : 'feedback warn';
-      resBox.innerHTML = `📊 <b>Результат пробного варианта:</b> решено <b>${score} из ${total}</b> (${pct}%). Рекомендуемая отметка: <b>«${mark}»</b>.`;
-
-      if (score > 0) {
-        localScore += score;
-        storage.set('mattrek_score', String(localScore));
-        updateHeaderUI();
-        sendScoreToSheet('Пробный вариант ВПР', score);
-      }
-    }
-
-    async function sendScoreToSheet(topicName, points) {
-      if (!GOOGLE_SCRIPT_URL || !user) return;
-      try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: user.nick, grade: user.grade, topic: topicName, points: points })
-        });
-      } catch (e) {}
-    }
-
-    function escapeHtml(s) {
-      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-    }
-
-    async function loadLeaderboard() {
-      const tbody = document.getElementById('leaderboardBody');
-      if (!GOOGLE_SCRIPT_URL) {
-        const rows = user ? [{ name: user.nick, grade: user.grade, solved: localScore, points: localScore }] : [];
-        tbody.innerHTML = rows.length
-          ? rows.map((r, i) => `<tr><td><span class="rank-badge rank-1">${i + 1}</span></td><td><b>${escapeHtml(r.name)}</b></td><td>${escapeHtml(r.grade)}</td><td>${r.solved}</td><td><b>${r.points}</b></td></tr>`).join('')
-          : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Решите первый пример, чтобы попасть в рейтинг!</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Загрузка данных...</td></tr>`;
-      try {
-        const res = await fetch(GOOGLE_SCRIPT_URL);
-        const data = await res.json();
-        if (!data || data.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Пока никто не набрал баллов. Станьте первым!</td></tr>`;
-          return;
-        }
-        tbody.innerHTML = data.map((row, idx) => {
-          const rankClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : '';
-          return `<tr><td><span class="rank-badge ${rankClass}">${idx + 1}</span></td><td><b>${escapeHtml(row.name)}</b></td><td>${escapeHtml(row.grade)}</td><td>${row.solved}</td><td><b style="color:var(--primary);">${row.points}</b></td></tr>`;
-        }).join('');
-      } catch (e) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--error);">Не удалось загрузить рейтинг.</td></tr>`;
-      }
-    }
-
-    if (window.innerWidth > 820) {
-      document.getElementById('theoryDetails').setAttribute('open', '');
-    }
-
-    window.addEventListener('resize', () => {
-      if (currentTab === 'rating') return;
-      const isMobile = window.innerWidth <= 820;
-      document.getElementById('trainerLayout').style.display = isMobile ? 'block' : 'grid';
-      document.getElementById('mobileTopicPicker').style.display = isMobile ? 'block' : 'none';
-    });
-
-    updateHeaderUI();
-    renderNavigation();
-    if (!user) setTimeout(openProfileModal, 500);
-  </script>
-</body>
-</html>
+              expr: `<span class="math-expr">${F(a, b)} :${F(c, d)}</span>`,
+              ansNum: top / g, ansDen: bot / g, ansVal: top / bot,
+              sol: `Заменяем де
