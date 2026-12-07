@@ -1,0 +1,73 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main, stage]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # 0 = вся история всех веток: нужны origin/main и origin/stage
+          fetch-depth: 0
+
+      - name: Assemble site
+        run: |
+          set -euo pipefail
+
+          # production: корень сайта = main
+          rm -rf dist
+          mkdir -p dist
+          git archive origin/main | tar -x -C dist
+          rm -rf dist/.github dist/scripts dist/README.md dist/.gitignore
+
+          # тестовая версия: /stage/ = stage
+          if git rev-parse --verify -q origin/stage >/dev/null; then
+            mkdir -p dist/stage
+            git archive origin/stage | tar -x -C dist/stage
+            rm -rf dist/stage/.github dist/stage/scripts \
+                   dist/stage/README.md dist/stage/.gitignore
+
+            # видимый маркер тестовой версии (можно удалить этот блок)
+            sed -i.bak 's|<body>|<body><div data-stage-banner style="background:#FEF3C7;color:#92400E;border-bottom:1px solid #FDE68A;text-align:center;padding:8px 12px;font:600 13px/1.5 sans-serif;">Тестовая версия (stage) · <a href="../" style="color:#92400E;">стабильная версия</a></div>|' dist/stage/index.html \
+              || echo "::warning::Не удалось добавить баннер stage"
+            rm -f dist/stage/index.html.bak
+            grep -q data-stage-banner dist/stage/index.html \
+              || echo "::warning::Баннер stage не вставлен (изменился тег <body>)"
+          else
+            echo "::notice::Ветки stage нет — публикуется только main."
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
